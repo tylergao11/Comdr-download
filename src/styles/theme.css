@@ -234,7 +234,7 @@ button, input { font: inherit; }
 }
 .app-root::after {
   content: "";
-  position: absolute; inset: 0; pointer-events: none; z-index: 50;
+  position: absolute; inset: 0; pointer-events: none; z-index: 0;
   box-shadow:
     inset 0 0 0 1px rgba(200, 215, 235, 0.06),
     inset 0 0 72px rgba(0, 0, 0, 0.48);
@@ -905,12 +905,13 @@ button, input { font: inherit; }
 
 .hypergraph {
   width: 100%; height: 100%; position: relative;
+  isolation: isolate;
   background:
     linear-gradient(180deg, rgba(200, 215, 235, 0.015), rgba(255,255,255,0) 180px),
     linear-gradient(90deg, rgba(200, 215, 235, 0.012), rgba(255,255,255,0) 36%, rgba(200, 215, 235, 0.008));
 }
 .hypergraph__canvas {
-  width: 100%; height: 100%; position: relative; z-index: 1;
+  width: 100%; height: 100%; position: relative; z-index: 2;
   user-select: none; -webkit-user-select: none;
 }
 .hypergraph__badge {
@@ -1379,17 +1380,6 @@ button, input { font: inherit; }
   100% { transform: translateX(34%) scaleX(0.18); opacity: 0; }
 }
 
-@keyframes ritual-horizon-open {
-  0%, 100% {
-    opacity: 0.2;
-    transform: translate(-50%, 0) scaleX(0.62);
-  }
-  50% {
-    opacity: 0.52;
-    transform: translate(-50%, 0) scaleX(1);
-  }
-}
-
 @keyframes shell-glint {
   0% { transform: translateX(-120%); opacity: 0; }
   22% { opacity: 0.52; }
@@ -1432,8 +1422,8 @@ button, input { font: inherit; }
   inset: 0;
   z-index: 1;
   background:
-    linear-gradient(90deg, rgba(0,0,0,0.82), rgba(0,0,0,0.12) 48%, rgba(0,0,0,0.82)),
-    linear-gradient(180deg, rgba(4,7,13,0.4), rgba(0,0,0,0.18) 50%, rgba(0,0,0,0.68));
+    linear-gradient(90deg, rgba(0,0,0,0.48), rgba(0,0,0,0.04) 48%, rgba(0,0,0,0.48)),
+    linear-gradient(180deg, rgba(4,7,13,0.22), rgba(0,0,0,0.08) 50%, rgba(0,0,0,0.34));
 }
 
 .ritual-backdrop__portal {
@@ -1539,19 +1529,6 @@ button, input { font: inherit; }
   opacity: 0.44;
 }
 
-.ritual-backdrop__horizon {
-  position: absolute;
-  left: 50%;
-  bottom: 25%;
-  z-index: 2;
-  width: min(760px, 78vw);
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(228,232,240,0.30), transparent);
-  transform: translate(-50%, 0);
-  box-shadow: 0 0 46px rgba(200,215,235,0.10);
-  animation: ritual-horizon-open 5600ms var(--ease-star-breath) infinite;
-}
-
 .workspace-gate {
   isolation: isolate;
   background: #000;
@@ -1642,7 +1619,7 @@ button, input { font: inherit; }
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 0;
   pointer-events: none;
   background:
     linear-gradient(90deg, rgba(200,215,235,0.035), transparent 18%, transparent 82%, rgba(200,215,235,0.025)),
@@ -2337,11 +2314,6 @@ button, input { font: inherit; }
   animation-duration: 2400ms;
 }
 
-.workspace-gate--ready .ritual-backdrop__horizon {
-  animation-duration: 2200ms;
-  opacity: 0.62;
-}
-
 .app-atmosphere::before {
   content: "";
   position: absolute;
@@ -2364,7 +2336,7 @@ button, input { font: inherit; }
   content: "";
   position: absolute;
   inset: 0;
-  z-index: 2;
+  z-index: 0;
   pointer-events: none;
   background:
     radial-gradient(ellipse 52% 38% at 50% 46%, rgba(200,215,235,0.035), transparent 70%),
@@ -2378,7 +2350,7 @@ button, input { font: inherit; }
   inset: 0;
   pointer-events: none;
   overflow: hidden;
-  z-index: 2;
+  z-index: 1;
   opacity: var(--graph-flow-opacity, 0.38);
 }
 
@@ -3119,7 +3091,7 @@ body {
 }
 
 .app-root::after {
-  z-index: 60;
+  z-index: 0;
   box-shadow:
     inset 0 0 0 1px rgba(228,232,240,0.035),
     inset 0 0 120px rgba(0,0,0,0.74),

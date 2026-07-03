@@ -20,6 +20,12 @@ export class InteractionManager {
   private prevMX = 0;
   private prevMY = 0;
   private activePointerId: number | null = null;
+  private activePointers = new Map<number, { mx: number; my: number }>();
+  private isPinching = false;
+  private pinchDistance = 0;
+  private pinchCenterX = 0;
+  private pinchCenterY = 0;
+  private suppressClick = false;
   private hoveredId: string | null = null;
   private onPointerUp: ((e: PointerEvent) => void) | null = null;
   private onPointerMove: ((e: PointerEvent) => void) | null = null;
@@ -45,36 +51,54 @@ export class InteractionManager {
     }, { passive: false });
 
     canvas.addEventListener("pointerdown", (e: PointerEvent) => {
-      if (!e.isPrimary || this.activePointerId !== null) return;
       e.preventDefault();
       const { mx, my } = this.canvasPoint(e);
-      this.activePointerId = e.pointerId;
-      this.isDragging = true;
-      this.dragDistance = 0;
-      this.lastX = mx; this.lastY = my;
-      this.prevMX = mx; this.prevMY = my;
-      this.cb.onDragVelocity(0, 0);
+      this.activePointers.set(e.pointerId, { mx, my });
       canvas.setPointerCapture?.(e.pointerId);
+      if (this.activePointers.size === 1) {
+        this.activePointerId = e.pointerId;
+        this.isDragging = true;
+        this.isPinching = false;
+        this.suppressClick = false;
+        this.dragDistance = 0;
+        this.lastX = mx; this.lastY = my;
+        this.prevMX = mx; this.prevMY = my;
+        this.cb.onDragVelocity(0, 0);
+        return;
+      }
+      if (this.activePointers.size === 2) {
+        this.beginPinch();
+      }
     }, { passive: false });
 
     this.onPointerUp = (e: PointerEvent) => {
-      if (this.activePointerId !== e.pointerId) return;
+      if (!this.activePointers.has(e.pointerId)) return;
       const { mx, my } = this.canvasPoint(e);
-      if (this.dragDistance <= InteractionManager.DRAG_THRESHOLD) {
+      const canClick = !this.isPinching
+        && !this.suppressClick
+        && this.activePointerId === e.pointerId
+        && this.dragDistance <= InteractionManager.DRAG_THRESHOLD;
+      if (canClick) {
         const hit = this.cb.getHoveredId(mx, my);
         this.cb.onClick(hit);
       }
-      this.isDragging = false;
-      this.activePointerId = null;
+      this.activePointers.delete(e.pointerId);
       canvas.releasePointerCapture?.(e.pointerId);
+      this.afterPointerEnd();
     };
     window.addEventListener("pointerup", this.onPointerUp);
 
     this.onPointerMove = (e: PointerEvent) => {
-      if (this.activePointerId !== e.pointerId) return;
-      if (!this.isDragging) return;
+      if (!this.activePointers.has(e.pointerId)) return;
       e.preventDefault();
       const { mx, my } = this.canvasPoint(e);
+      this.activePointers.set(e.pointerId, { mx, my });
+      if (this.activePointers.size >= 2) {
+        this.updatePinch();
+        return;
+      }
+      if (this.activePointerId !== e.pointerId) return;
+      if (!this.isDragging) return;
       const dx = mx - this.lastX, dy = my - this.lastY;
       this.dragDistance += Math.abs(dx) + Math.abs(dy);
       this.cb.onDragVelocity(mx - this.prevMX, my - this.prevMY);
@@ -85,10 +109,10 @@ export class InteractionManager {
     window.addEventListener("pointermove", this.onPointerMove, { passive: false });
 
     this.onPointerCancel = (e: PointerEvent) => {
-      if (this.activePointerId !== e.pointerId) return;
-      this.isDragging = false;
-      this.activePointerId = null;
+      if (!this.activePointers.has(e.pointerId)) return;
+      this.activePointers.delete(e.pointerId);
       canvas.releasePointerCapture?.(e.pointerId);
+      this.afterPointerEnd();
     };
     window.addEventListener("pointercancel", this.onPointerCancel);
 
@@ -121,6 +145,80 @@ export class InteractionManager {
   private canvasPoint(e: PointerEvent | MouseEvent): { mx: number; my: number } {
     const rect = this.canvas.getBoundingClientRect();
     return { mx: e.clientX - rect.left, my: e.clientY - rect.top };
+  }
+
+  private beginPinch(): void {
+    const pinch = this.getPinch();
+    if (!pinch) return;
+    this.isPinching = true;
+    this.isDragging = false;
+    this.suppressClick = true;
+    this.activePointerId = null;
+    this.dragDistance = InteractionManager.DRAG_THRESHOLD + 1;
+    this.pinchDistance = pinch.distance;
+    this.pinchCenterX = pinch.centerX;
+    this.pinchCenterY = pinch.centerY;
+    this.cb.onDragVelocity(0, 0);
+  }
+
+  private updatePinch(): void {
+    const pinch = this.getPinch();
+    if (!pinch) return;
+    if (!this.isPinching || this.pinchDistance <= 0) {
+      this.beginPinch();
+      return;
+    }
+    const dx = pinch.centerX - this.pinchCenterX;
+    const dy = pinch.centerY - this.pinchCenterY;
+    if (dx || dy) {
+      this.cb.onPan(dx, dy);
+      this.cb.onDragVelocity(dx, dy);
+      this.dragDistance += Math.abs(dx) + Math.abs(dy);
+    }
+    const factor = pinch.distance / this.pinchDistance;
+    if (Number.isFinite(factor) && factor > 0) {
+      this.cb.onZoom(factor, pinch.centerX, pinch.centerY);
+    }
+    this.pinchDistance = pinch.distance;
+    this.pinchCenterX = pinch.centerX;
+    this.pinchCenterY = pinch.centerY;
+  }
+
+  private getPinch(): { centerX: number; centerY: number; distance: number } | null {
+    const points = Array.from(this.activePointers.values()).slice(0, 2);
+    if (points.length < 2) return null;
+    const [a, b] = points;
+    const dx = b.mx - a.mx;
+    const dy = b.my - a.my;
+    return {
+      centerX: (a.mx + b.mx) / 2,
+      centerY: (a.my + b.my) / 2,
+      distance: Math.max(12, Math.hypot(dx, dy)),
+    };
+  }
+
+  private afterPointerEnd(): void {
+    if (this.activePointers.size === 0) {
+      this.isDragging = false;
+      this.isPinching = false;
+      this.activePointerId = null;
+      this.suppressClick = false;
+      return;
+    }
+    if (this.activePointers.size === 1) {
+      const [entry] = Array.from(this.activePointers.entries());
+      const [pointerId, point] = entry;
+      this.activePointerId = pointerId;
+      this.isDragging = true;
+      this.isPinching = false;
+      this.suppressClick = true;
+      this.dragDistance = InteractionManager.DRAG_THRESHOLD + 1;
+      this.lastX = point.mx; this.lastY = point.my;
+      this.prevMX = point.mx; this.prevMY = point.my;
+      this.cb.onDragVelocity(0, 0);
+      return;
+    }
+    this.beginPinch();
   }
 
   private showContextMenu(mx: number, my: number, node: { id: string; label: string; path: string; kind: string }): void {
@@ -164,6 +262,7 @@ export class InteractionManager {
     if (this.onPointerUp) window.removeEventListener("pointerup", this.onPointerUp);
     if (this.onPointerMove) window.removeEventListener("pointermove", this.onPointerMove);
     if (this.onPointerCancel) window.removeEventListener("pointercancel", this.onPointerCancel);
+    this.activePointers.clear();
     this.hideContextMenu();
   }
 }

@@ -19,7 +19,6 @@ export default function RitualBackdrop({ phase }: Props) {
         <span />
         <span />
       </div>
-      <div className="ritual-backdrop__horizon" />
     </div>
   );
 }

@@ -452,8 +452,12 @@ export default function SceneTreeOverlay() {
 
   useEffect(() => {
     if (!selectedNodeId) return;
-    setDetailCollapsed(false);
-    if (isCompactPanelLayout()) setShowTree(false);
+    if (isCompactPanelLayout()) {
+      setShowTree(false);
+      setDetailCollapsed(true);
+    } else {
+      setDetailCollapsed(false);
+    }
   }, [selectedNodeId]);
 
   // ── 折叠 ──
@@ -479,8 +483,12 @@ export default function SceneTreeOverlay() {
   const selectTreeNode = (id: string | null) => {
     selectNode(id);
     if (id) {
-      setDetailCollapsed(false);
-      if (isCompactPanelLayout()) setShowTree(false);
+      if (isCompactPanelLayout()) {
+        setShowTree(false);
+        setDetailCollapsed(true);
+      } else {
+        setDetailCollapsed(false);
+      }
     }
   };
 

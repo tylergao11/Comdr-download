@@ -270,8 +270,8 @@ export async function initPixiEngine(container: HTMLElement): Promise<void> {
     },
     onClick: (nodeId) => {
       const st = useGraphStore.getState();
-      if (nodeId && nodeId !== st.selectedNodeId) {
-        st.selectNode(nodeId);
+      if (nodeId) {
+        if (nodeId !== st.selectedNodeId) st.selectNode(nodeId);
         panToNode(nodeId);
       } else if (!nodeId && st.selectedNodeId) {
         st.selectNode(null);
