@@ -5431,6 +5431,21 @@ body {
   color: rgba(200,215,235,0.42);
 }
 
+.landing-popover__notes {
+  display: grid;
+  gap: 7px;
+  margin-top: 13px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(228, 232, 240, 0.075);
+}
+
+.landing-popover__notes p {
+  margin: 0;
+  color: rgba(210, 220, 238, 0.70);
+  font-size: 11px;
+  line-height: 1.62;
+}
+
 .landing-popover__capabilities {
   display: grid;
   gap: 10px;

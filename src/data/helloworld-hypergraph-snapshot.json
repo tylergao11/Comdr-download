@@ -1,8 +1,8 @@
 {
   "schema": "Comdr.hypergraph.v3",
   "builtAt": "2026-07-03T02:29:28.786Z",
-  "projectHash": "Comdr.hypergraph.v3|builder:8d0ed23|epoch:2026-07-02.top-level-symbols|D:/HelloWorld|64|114047448656539|1783045548960.7737",
-  "projectPath": "D:/HelloWorld",
+  "projectHash": "Comdr.hypergraph.v3|builder:8d0ed23|epoch:2026-07-02.top-level-symbols|comdr-demo://workspace|64|114047448656539|1783045548960.7737",
+  "projectPath": "comdr-demo://workspace",
   "nodes": [
     {
       "id": "document:scene/main.scene",

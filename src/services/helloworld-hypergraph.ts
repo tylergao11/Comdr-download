@@ -2,7 +2,7 @@ import snapshotUrl from "../data/helloworld-hypergraph-snapshot.json?url";
 import type { WorkspaceStatus } from "../components/WorkspaceGate";
 import type { ExecutionEvent, HypergraphEventData } from "../stores/eventStore";
 
-export const HELLOWORLD_PROJECT_PATH = "D:/HelloWorld";
+export const HELLOWORLD_PROJECT_PATH = "comdr-demo://workspace";
 
 let snapshotPromise: Promise<HypergraphEventData> | null = null;
 

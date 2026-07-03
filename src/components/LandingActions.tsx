@@ -3,7 +3,14 @@ import PanelCloseButton from "./PanelCloseButton";
 
 const INSTALL_COMMANDS = [
   "npm install -g @tylergao11/comdr",
-  "comdr",
+  "cd <Cocos项目根目录>",
+  "comdr install --project .",
+] as const;
+
+const DOWNLOAD_NOTES = [
+  "安装命令会写入 .mcp.json，并把 Bridge 安装到当前 Cocos 项目的 extensions/comdr-cocos-bridge。",
+  "comdr server 是 MCP stdio 入口，由 Codex、Claude Desktop 等 MCP 客户端启动；不要在终端里手动运行。",
+  "如果客户端已经打开，安装后重启或重新加载客户端，才能看到 comdr-write / comdr-graph。",
 ] as const;
 
 const CAPABILITIES = [
@@ -117,7 +124,7 @@ export default function LandingActions({ className = "" }: Props) {
               <>
                 <div className="landing-popover__eyebrow">Download</div>
                 <h2>安装 Comdr</h2>
-                <p>通过 npm 安装 Comdr CLI / MCP 入口，然后在 Cocos 工程根目录启动本地服务。</p>
+                <p>先全局安装 CLI，然后在 Cocos 项目根目录执行安装命令；MCP 客户端会按配置自动启动 Comdr。</p>
                 <div className="landing-popover__terminal" role="group" aria-label="Comdr npm install commands">
                   <div className="landing-popover__terminal-bar">
                     <span>npm</span>
@@ -128,6 +135,11 @@ export default function LandingActions({ className = "" }: Props) {
                       <code key={command}>{command}</code>
                     ))}
                   </pre>
+                </div>
+                <div className="landing-popover__notes">
+                  {DOWNLOAD_NOTES.map((note) => (
+                    <p key={note}>{note}</p>
+                  ))}
                 </div>
               </>
             ) : (
