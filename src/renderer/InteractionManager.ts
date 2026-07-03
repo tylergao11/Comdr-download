@@ -19,9 +19,11 @@ export class InteractionManager {
   private lastY = 0;
   private prevMX = 0;
   private prevMY = 0;
+  private activePointerId: number | null = null;
   private hoveredId: string | null = null;
-  private onMouseUp: (() => void) | null = null;
-  private onMouseMove: ((e: MouseEvent) => void) | null = null;
+  private onPointerUp: ((e: PointerEvent) => void) | null = null;
+  private onPointerMove: ((e: PointerEvent) => void) | null = null;
+  private onPointerCancel: ((e: PointerEvent) => void) | null = null;
   private ctxMenuEl: HTMLDivElement | null = null;
 
   private static DRAG_THRESHOLD = 10;
@@ -34,6 +36,7 @@ export class InteractionManager {
 
   private setup(): void {
     const { canvas } = this;
+    canvas.style.touchAction = "none";
 
     canvas.addEventListener("wheel", (e: WheelEvent) => {
       e.preventDefault();
@@ -41,23 +44,37 @@ export class InteractionManager {
       this.cb.onZoom(factor, e.offsetX, e.offsetY);
     }, { passive: false });
 
-    canvas.addEventListener("mousedown", (e: MouseEvent) => {
+    canvas.addEventListener("pointerdown", (e: PointerEvent) => {
+      if (!e.isPrimary || this.activePointerId !== null) return;
+      e.preventDefault();
+      const { mx, my } = this.canvasPoint(e);
+      this.activePointerId = e.pointerId;
       this.isDragging = true;
       this.dragDistance = 0;
-      this.lastX = e.offsetX; this.lastY = e.offsetY;
-      this.prevMX = e.offsetX; this.prevMY = e.offsetY;
+      this.lastX = mx; this.lastY = my;
+      this.prevMX = mx; this.prevMY = my;
       this.cb.onDragVelocity(0, 0);
-    });
+      canvas.setPointerCapture?.(e.pointerId);
+    }, { passive: false });
 
-    this.onMouseUp = () => {
+    this.onPointerUp = (e: PointerEvent) => {
+      if (this.activePointerId !== e.pointerId) return;
+      const { mx, my } = this.canvasPoint(e);
+      if (this.dragDistance <= InteractionManager.DRAG_THRESHOLD) {
+        const hit = this.cb.getHoveredId(mx, my);
+        this.cb.onClick(hit);
+      }
       this.isDragging = false;
+      this.activePointerId = null;
+      canvas.releasePointerCapture?.(e.pointerId);
     };
-    window.addEventListener("mouseup", this.onMouseUp);
+    window.addEventListener("pointerup", this.onPointerUp);
 
-    this.onMouseMove = (e: MouseEvent) => {
+    this.onPointerMove = (e: PointerEvent) => {
+      if (this.activePointerId !== e.pointerId) return;
       if (!this.isDragging) return;
-      const rect = canvas.getBoundingClientRect();
-      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      e.preventDefault();
+      const { mx, my } = this.canvasPoint(e);
       const dx = mx - this.lastX, dy = my - this.lastY;
       this.dragDistance += Math.abs(dx) + Math.abs(dy);
       this.cb.onDragVelocity(mx - this.prevMX, my - this.prevMY);
@@ -65,11 +82,21 @@ export class InteractionManager {
       this.cb.onPan(dx, dy);
       this.lastX = mx; this.lastY = my;
     };
-    window.addEventListener("mousemove", this.onMouseMove);
+    window.addEventListener("pointermove", this.onPointerMove, { passive: false });
 
-    canvas.addEventListener("mousemove", (e: MouseEvent) => {
+    this.onPointerCancel = (e: PointerEvent) => {
+      if (this.activePointerId !== e.pointerId) return;
+      this.isDragging = false;
+      this.activePointerId = null;
+      canvas.releasePointerCapture?.(e.pointerId);
+    };
+    window.addEventListener("pointercancel", this.onPointerCancel);
+
+    canvas.addEventListener("pointermove", (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
       if (this.isDragging) return;
-      const hit = this.cb.getHoveredId(e.offsetX, e.offsetY);
+      const { mx, my } = this.canvasPoint(e);
+      const hit = this.cb.getHoveredId(mx, my);
       if (hit !== this.hoveredId) {
         this.hoveredId = hit;
         canvas.style.cursor = hit ? "pointer" : "grab";
@@ -81,12 +108,6 @@ export class InteractionManager {
       canvas.style.cursor = "grab";
     });
 
-    canvas.addEventListener("click", (e: MouseEvent) => {
-      if (this.dragDistance > InteractionManager.DRAG_THRESHOLD) return;
-      const hit = this.cb.getHoveredId(e.offsetX, e.offsetY);
-      this.cb.onClick(hit);
-    });
-
     canvas.addEventListener("contextmenu", (e: MouseEvent) => {
       e.preventDefault();
       if (this.dragDistance > InteractionManager.DRAG_THRESHOLD) return;
@@ -95,6 +116,11 @@ export class InteractionManager {
       const rect = canvas.getBoundingClientRect();
       this.showContextMenu(e.clientX - rect.left, e.clientY - rect.top, node);
     });
+  }
+
+  private canvasPoint(e: PointerEvent | MouseEvent): { mx: number; my: number } {
+    const rect = this.canvas.getBoundingClientRect();
+    return { mx: e.clientX - rect.left, my: e.clientY - rect.top };
   }
 
   private showContextMenu(mx: number, my: number, node: { id: string; label: string; path: string; kind: string }): void {
@@ -135,8 +161,9 @@ export class InteractionManager {
   }
 
   destroy(): void {
-    if (this.onMouseUp) window.removeEventListener("mouseup", this.onMouseUp);
-    if (this.onMouseMove) window.removeEventListener("mousemove", this.onMouseMove);
+    if (this.onPointerUp) window.removeEventListener("pointerup", this.onPointerUp);
+    if (this.onPointerMove) window.removeEventListener("pointermove", this.onPointerMove);
+    if (this.onPointerCancel) window.removeEventListener("pointercancel", this.onPointerCancel);
     this.hideContextMenu();
   }
 }
