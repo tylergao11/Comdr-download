@@ -40,11 +40,11 @@ export class EdgeLayer {
     zoom: number,
     animTime: number,
     displayMode: DisplayMode,
-    renderQuality: RenderQuality = "standard",
+    renderQuality: RenderQuality = "enhanced",
   ): void {
     const g = this.gfx;
     g.clear();
-    const lowQuality = renderQuality === "low";
+    const standardQuality = renderQuality === "standard";
 
     for (const e of edges) {
       const dx = e.tx - e.sx, dy = e.ty - e.sy;
@@ -53,7 +53,7 @@ export class EdgeLayer {
       const ux = dx / len, uy = dy / len;
 
       // Bend
-      const useCurve = !lowQuality || e.isSelected || e.isEmphasis;
+      const useCurve = !standardQuality || e.isSelected || e.isEmphasis;
       const bend = useCurve ? this.getBend(e.id, len, zoom) : 0;
       const cx = (e.sx + e.tx) * 0.5 + (-uy) * bend;
       const cy = (e.sy + e.ty) * 0.5 + ux * bend;
@@ -63,7 +63,7 @@ export class EdgeLayer {
       const width = e.isSelected ? baseWidth + 0.65 : baseWidth;
 
       // Glow pass (focus mode only)
-      if (!lowQuality && (e.isEmphasis) && shouldRenderEdgeGlow(displayMode)) {
+      if (!standardQuality && (e.isEmphasis) && shouldRenderEdgeGlow(displayMode)) {
         const pulse = 0.78 + Math.sin(animTime * 1.8 + e.phase) * 0.22;
         g.moveTo(e.sx, e.sy);
         g.quadraticCurveTo(cx, cy, e.tx, e.ty);
@@ -97,7 +97,7 @@ export class EdgeLayer {
       }
 
       // Flow particles (simplified — Round 2 GPU upgrade)
-      if (!lowQuality && e.alpha > 0.035 && e.isEmphasis && shouldRenderEdgeFlow(displayMode)) {
+      if (!standardQuality && e.alpha > 0.035 && e.isEmphasis && shouldRenderEdgeFlow(displayMode)) {
         const particleCount = e.isSelected ? 4 : 2;
         for (let pi = 0; pi < particleCount; pi++) {
           const t = (animTime * 0.45 + e.phase + pi / particleCount) % 1;
@@ -109,7 +109,7 @@ export class EdgeLayer {
       }
 
       // Arrow
-      const shouldDrawArrow = lowQuality
+      const shouldDrawArrow = standardQuality
         ? e.isSelected
         : e.isEmphasis || zoom > 0.45;
       if (shouldDrawArrow && shouldRenderEdgeArrow(displayMode)) {

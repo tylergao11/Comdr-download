@@ -8,6 +8,7 @@ import { useGraphStore } from "../stores/graphStore";
 import { useSessionStore } from "../stores/sessionStore";
 import { useTokenStore } from "../stores/tokenStore";
 import { panToNode } from "../renderer/PixiGraphEngine";
+import PanelCloseButton from "./PanelCloseButton";
 
 type Tab = "commands" | "history" | "usage";
 
@@ -398,6 +399,7 @@ export default function DslStream() {
       {/* ── 面板 ── */}
       {open && (
         <div className="dsl-panel dsl-panel--echo">
+          <PanelCloseButton onClick={() => setOpen(false)} />
           {/* 标签栏 */}
           <div className="dsl-panel__tabs">
             {(Object.keys(TAB_LABELS) as Tab[]).map((t) => (

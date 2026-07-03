@@ -33,16 +33,16 @@ const ZOOM_MIN = 0.15, ZOOM_MAX = 6;
 const POSITION_LERP = 0.28;
 const PAN_LERP = 0.08;
 const RENDER_DPR_MAX = 1.75;
-const LOW_RENDER_DPR_MAX = 1;
+const STANDARD_RENDER_DPR_MAX = 1;
 const PANORAMA_LABEL_ZOOM_MIN = 1.35;
 const CULLER_REBUILD_INTERVAL = 4;
-const LOW_CULLER_REBUILD_INTERVAL = 8;
+const STANDARD_CULLER_REBUILD_INTERVAL = 8;
 const MAX_FOCUS_LABELS = 48;
 const MAX_EXPLORE_LABELS = 30;
-const LOW_MAX_FOCUS_LABELS = 20;
-const LOW_MAX_EXPLORE_LABELS = 12;
-const LOW_MAX_VISIBLE_NODES = 900;
-const LOW_MAX_VISIBLE_EDGES = 1200;
+const STANDARD_MAX_FOCUS_LABELS = 20;
+const STANDARD_MAX_EXPLORE_LABELS = 12;
+const STANDARD_MAX_VISIBLE_NODES = 900;
+const STANDARD_MAX_VISIBLE_EDGES = 1200;
 const FOCUS_CLUSTER_ZOOM_SCALE = 1.55;
 const KIND_TIER_MAP: Record<string, number> = { document: 1, script: 2, node: 3, component: 3, asset: 3, method: 4 };
 const NODE_RADIUS_MAP: Record<string, number> = { document: 52, script: 38, node: 28, component: 26, method: 18, asset: 16 };
@@ -70,7 +70,7 @@ let isPanningToTarget = false;
 let cameraMotionEpoch = 0;
 let velocityX = 0, velocityY = 0;
 let dpr = 1;
-let renderQuality: RenderQuality = "standard";
+let renderQuality: RenderQuality = "enhanced";
 let animTime = 0;
 let prevZoomForMode = 1;
 let renderFrame = 0;
@@ -188,7 +188,7 @@ export async function initPixiEngine(container: HTMLElement): Promise<void> {
   const rect = container.getBoundingClientRect();
   console.log("[PixiEngine] rect:", rect.width, "x", rect.height);
   renderQuality = getRenderQuality();
-  dpr = Math.min(window.devicePixelRatio || 1, renderQuality === "low" ? LOW_RENDER_DPR_MAX : RENDER_DPR_MAX);
+  dpr = Math.min(window.devicePixelRatio || 1, renderQuality === "standard" ? STANDARD_RENDER_DPR_MAX : RENDER_DPR_MAX);
 
   panX = 0; panY = 0; zoom = 1; prevZoomForMode = 1;
   velocityX = 0; velocityY = 0;
@@ -204,13 +204,13 @@ export async function initPixiEngine(container: HTMLElement): Promise<void> {
   console.log("[PixiEngine] Application created, calling init...");
   await app.init({
     resizeTo: container,
-    antialias: renderQuality !== "low",
+    antialias: renderQuality !== "standard",
     resolution: dpr,
     backgroundColor: 0x000000,
     backgroundAlpha: 0,
     preference: "webgl",
   });
-  app.ticker.maxFPS = renderQuality === "low" ? 30 : 0;
+  app.ticker.maxFPS = renderQuality === "standard" ? 30 : 0;
   console.log("[PixiEngine] app.init done, canvas:", app.canvas.width, "x", app.canvas.height);
   container.appendChild(app.canvas as HTMLCanvasElement);
   Object.assign(app.canvas.style, { position: "absolute", top: "0", left: "0", width: "100%", height: "100%", background: "transparent" });
@@ -233,7 +233,7 @@ export async function initPixiEngine(container: HTMLElement): Promise<void> {
   orbitRings = new OrbitRings();
   starFlare = new StarFlare();
   labelLayer = new LabelLayer(container);
-  culler = new ViewportCuller(renderQuality === "low" ? 280 : 200);
+  culler = new ViewportCuller(renderQuality === "standard" ? 280 : 200);
   director = new SceneDirector();
   bloomEffect = new BloomEffect();
 
@@ -625,7 +625,7 @@ function syncSimState(allNodes: GraphNode[], allEdges: GraphEdge[]): void {
 function tickerUpdate(ticker: { deltaTime: number }): void {
   if (!app || !stageContainer) return;
 
-  const lowQuality = renderQuality === "low";
+  const standardQuality = renderQuality === "standard";
   const dt = Math.min(ticker.deltaTime / 60, 0.1);
   animTime += dt;
   renderFrame++;
@@ -695,20 +695,20 @@ function tickerUpdate(ticker: { deltaTime: number }): void {
   } else {
     // Normal: viewport culling. The layout only lerps a little between frames,
     // so rebuilding the spatial grid every frame just burns CPU and allocates.
-    if (renderFrame - lastCullerBuildFrame >= (lowQuality ? LOW_CULLER_REBUILD_INTERVAL : CULLER_REBUILD_INTERVAL)) {
+    if (renderFrame - lastCullerBuildFrame >= (standardQuality ? STANDARD_CULLER_REBUILD_INTERVAL : CULLER_REBUILD_INTERVAL)) {
       culler!.buildGrid(simNodes.map(n => ({ x: n.renderedX ?? n.x, y: n.renderedY ?? n.y })));
       lastCullerBuildFrame = renderFrame;
     }
     const canvasW = (app.canvas as HTMLCanvasElement).width / dpr;
     const canvasH = (app.canvas as HTMLCanvasElement).height / dpr;
-    const viewportPad = lowQuality ? 0.18 : 0.5;
+    const viewportPad = standardQuality ? 0.18 : 0.5;
     const mx = canvasW / zoom * viewportPad, my2 = canvasH / zoom * viewportPad;
     const vx1 = -panX / zoom - mx, vy1 = -panY / zoom - my2;
     const vx2 = (canvasW - panX) / zoom + mx, vy2 = (canvasH - panY) / zoom + my2;
     visibleIdxs = culler!.queryViewport(vx1, vy1, vx2, vy2);
   }
-  if (lowQuality && !selectedId && visibleIdxs.length > LOW_MAX_VISIBLE_NODES) {
-    const stride = Math.ceil(visibleIdxs.length / LOW_MAX_VISIBLE_NODES);
+  if (standardQuality && !selectedId && visibleIdxs.length > STANDARD_MAX_VISIBLE_NODES) {
+    const stride = Math.ceil(visibleIdxs.length / STANDARD_MAX_VISIBLE_NODES);
     visibleIdxs = visibleIdxs.filter((_, index) => index % stride === 0);
   }
 
@@ -733,11 +733,11 @@ function tickerUpdate(ticker: { deltaTime: number }): void {
     const sel = n.id === selectedId;
     const neigh = hasHighlight && !sel && highlightedSet.has(n.id);
     const refd = hasHighlight && !sel && !neigh && referencedSet.has(n.id);
-    const closeBreathFactor = lowQuality ? 1 : displayMode === "focus" ? 1.8 : displayMode === "explore" ? 1.35 : 1;
-    const breathAmp = lowQuality ? 0 : sel ? 0.045 : n.tier >= 3 ? 0.032 : 0.024;
+    const closeBreathFactor = standardQuality ? 1 : displayMode === "focus" ? 1.8 : displayMode === "explore" ? 1.35 : 1;
+    const breathAmp = standardQuality ? 0 : sel ? 0.045 : n.tier >= 3 ? 0.032 : 0.024;
     const breathWave = Math.sin(animTime * (1.55 + n.tier * 0.22) + n.pulsePhase);
     const breath = 1 + breathAmp * closeBreathFactor * breathWave;
-    const closeTwinkle = lowQuality || displayMode === "panorama"
+    const closeTwinkle = standardQuality || displayMode === "panorama"
       ? 1
       : 0.93 + 0.07 * Math.sin(animTime * (1.85 + n.tier * 0.31) + n.pulsePhase * 1.37);
     const backgroundAlphaFactor = attention < 0.5
@@ -779,7 +779,7 @@ function tickerUpdate(ticker: { deltaTime: number }): void {
 
     const sel = selectedIncident || (selectedId != null && (sn.id === selectedId || tn.id === selectedId));
     const edgeFocused = focusEdgeSet.has(ent.id);
-    if (lowQuality && edgeData.length >= LOW_MAX_VISIBLE_EDGES && !selectedIncident && !edgeFocused) continue;
+    if (standardQuality && edgeData.length >= STANDARD_MAX_VISIBLE_EDGES && !selectedIncident && !edgeFocused) continue;
     const neigh = hasHighlight && !sel && (highlightedSet.has(sn.id) || highlightedSet.has(tn.id));
     const emph = sel || neigh || edgeFocused;
     const ph = edgePhaseMap.get(ent.id) ?? 0;
@@ -809,7 +809,7 @@ function tickerUpdate(ticker: { deltaTime: number }): void {
   const ringData: Array<{ x: number; y: number; radius: number; color: string; alpha: number; phase: number }> = [];
   for (const nd of nodeData) {
     if (!nd.isSelected && !nd.isHovered && !nd.isNeighbor) continue;
-    if (lowQuality && !nd.isSelected) continue;
+    if (standardQuality && !nd.isSelected) continue;
     const n = simNodes[nd.idx];
     const r = (nodeRadius(n.kind) / 2) * n.magnitude * nd.scale;
     if (nd.isSelected) {
@@ -825,7 +825,7 @@ function tickerUpdate(ticker: { deltaTime: number }): void {
 
   // Star flares
   const flareData: Array<{ x: number; y: number; kind: string; tier: number; magnitude: number; alpha: number }> = [];
-  for (const nd of lowQuality ? [] : nodeData) {
+  for (const nd of standardQuality ? [] : nodeData) {
     const n = simNodes[nd.idx];
     if (displayMode === "panorama" || nd.alpha < 0.05) continue;
     if (!nd.isSelected && n.tier > 2) continue;
@@ -841,8 +841,8 @@ function tickerUpdate(ticker: { deltaTime: number }): void {
 
   // ── Labels ──
   const labelData: Array<{ x: number; y: number; text: string; color: string; alpha: number; fontSize: number; shadowColor: string }> = [];
-  const maxSoftLabels = lowQuality
-    ? (displayMode === "focus" ? LOW_MAX_FOCUS_LABELS : LOW_MAX_EXPLORE_LABELS)
+  const maxSoftLabels = standardQuality
+    ? (displayMode === "focus" ? STANDARD_MAX_FOCUS_LABELS : STANDARD_MAX_EXPLORE_LABELS)
     : (displayMode === "focus" ? MAX_FOCUS_LABELS : MAX_EXPLORE_LABELS);
   let softLabelCount = 0;
   for (const nd of nodeData) {

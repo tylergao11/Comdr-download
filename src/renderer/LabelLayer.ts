@@ -20,11 +20,11 @@ export class LabelLayer {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
   private container: HTMLElement;
-  private lowQuality: boolean;
+  private standardQuality: boolean;
 
   constructor(container: HTMLElement) {
     this.container = container;
-    this.lowQuality = getRenderQuality() === "low";
+    this.standardQuality = getRenderQuality() === "standard";
     this.canvas = document.createElement("canvas");
     this.canvas.style.cssText =
       "position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;";
@@ -38,7 +38,7 @@ export class LabelLayer {
    *  @param panY current camera pan Y */
   update(labels: LabelData[], zoom: number, panX: number, panY: number): void {
     const rect = this.container.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, this.lowQuality ? 1 : 1.75);
+    const dpr = Math.min(window.devicePixelRatio || 1, this.standardQuality ? 1 : 1.75);
     const w = rect.width || 800, h = rect.height || 600;
 
     if (this.canvas.width !== w * dpr || this.canvas.height !== h * dpr) {
@@ -60,7 +60,7 @@ export class LabelLayer {
 
       ctx.globalAlpha = l.alpha;
       ctx.font = `${screenFontSize}px 'JetBrains Mono', monospace`;
-      if (!this.lowQuality && l.shadowColor) {
+      if (!this.standardQuality && l.shadowColor) {
         ctx.shadowColor = l.shadowColor;
         ctx.shadowBlur = Math.min(8, 4 * zoom);
       }

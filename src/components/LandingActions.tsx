@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import PanelCloseButton from "./PanelCloseButton";
 
 const INSTALL_COMMANDS = [
   "npm install -g @tylergao11/comdr",
@@ -111,6 +112,7 @@ export default function LandingActions({ className = "" }: Props) {
             aria-hidden="true"
           />
           <div className={`landing-popover landing-popover--${panel}`}>
+            <PanelCloseButton onClick={() => setPanel(null)} />
             {panel === "downloads" ? (
               <>
                 <div className="landing-popover__eyebrow">Download</div>

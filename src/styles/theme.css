@@ -200,27 +200,27 @@ button, input { font: inherit; }
   box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.05);
 }
 
-:root[data-render-quality="low"] {
+:root[data-render-quality="standard"] {
   --glass-blur: 0px;
   --glass-blur-sm: 0px;
   --shadow-glow: none;
 }
 
-:root[data-render-quality="low"] *,
-:root[data-render-quality="low"] *::before,
-:root[data-render-quality="low"] *::after {
+:root[data-render-quality="standard"] *,
+:root[data-render-quality="standard"] *::before,
+:root[data-render-quality="standard"] *::after {
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
 }
 
-:root[data-render-quality="low"] .app-atmosphere__arc,
-:root[data-render-quality="low"] .ritual-portal__ring,
-:root[data-render-quality="low"] .ritual-portal__thread,
-:root[data-render-quality="low"] .brand-axis__line,
-:root[data-render-quality="low"] .brand-axis__horizon,
-:root[data-render-quality="low"] .brand-current,
-:root[data-render-quality="low"] .demo-prompt,
-:root[data-render-quality="low"] .dsl-entry--running {
+:root[data-render-quality="standard"] .app-atmosphere__arc,
+:root[data-render-quality="standard"] .ritual-portal__ring,
+:root[data-render-quality="standard"] .ritual-portal__thread,
+:root[data-render-quality="standard"] .brand-axis__line,
+:root[data-render-quality="standard"] .brand-axis__horizon,
+:root[data-render-quality="standard"] .brand-current,
+:root[data-render-quality="standard"] .demo-prompt,
+:root[data-render-quality="standard"] .dsl-entry--running {
   animation: none !important;
 }
 
@@ -1204,13 +1204,6 @@ button, input { font: inherit; }
   color: var(--star-silver); font-family: var(--font-mono); text-align: right;
 }
 .help-panel__grid span:nth-child(even) { color: var(--text-secondary); }
-.help-panel__close {
-  position: absolute; top: 12px; right: 14px;
-  color: var(--text-muted); cursor: pointer; font-size: 14px;
-  transition: color 150ms, transform 150ms;
-}
-.help-panel__close:hover { color: var(--star-bright); transform: rotate(90deg); }
-
 /* ═══════════════════════════════════════════════════════════════════
    WorkspaceGate — 启动工作区选择
    ═══════════════════════════════════════════════════════════════════ */
@@ -2620,6 +2613,36 @@ button::before {
 
 button:active::before {
   animation: press-ripple 360ms var(--ease-star) both;
+}
+
+button.panel-close-button {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  left: auto;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid rgba(228, 232, 240, 0.10);
+  border-radius: var(--radius-sm);
+  background: rgba(228, 232, 240, 0.035);
+  color: rgba(174, 184, 202, 0.72);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  overflow: hidden;
+  transform: none;
+  transition: color 150ms ease, background 150ms ease, transform 150ms ease;
+}
+
+button.panel-close-button:hover {
+  color: rgba(242, 245, 250, 0.94);
+  background: rgba(228, 232, 240, 0.075);
+  transform: rotate(90deg);
 }
 
 .titlebar__btn--close:hover {
@@ -5150,6 +5173,7 @@ body {
 
 .dsl-panel--echo .dsl-panel__tabs {
   border-bottom-color: rgba(228,232,240,0.075);
+  padding-right: 44px;
 }
 
 .dsl-panel--echo .dsl-panel__tab {

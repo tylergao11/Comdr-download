@@ -27,7 +27,7 @@ const LAYERS: Layer[] = [
 ];
 
 function layersForQuality(quality: RenderQuality): Layer[] {
-  if (quality !== "low") return LAYERS;
+  if (quality !== "standard") return LAYERS;
   return LAYERS.map((layer, index) => ({
     ...layer,
     count: Math.max(8, Math.round(layer.count * (index < 2 ? 0.38 : 0.28))),
@@ -71,7 +71,7 @@ interface StarfieldBackgroundProps {
 
 export default function StarfieldBackground({ variant = "brand" }: StarfieldBackgroundProps) {
   const renderQuality = getRenderQuality();
-  const isLowQuality = renderQuality === "low";
+  const isStandardQuality = renderQuality === "standard";
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const starsRef = useRef<StarData[][]>([]);
   const shootersRef = useRef<Shooter[]>([]);
@@ -96,21 +96,21 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
       switch (latest.kind) {
         case "hypergraph-sync":
           // Graph rebuilt → starburst on a bright star
-          if (!isLowQuality) {
+          if (!isStandardQuality) {
             starburstRef.current = { star: null, startTime: performance.now() / 1000 };
             meteorQueueRef.current += 1; // single meteor
           }
           break;
         case "session-done":
           // Session complete → meteor shower
-          if (!isLowQuality) {
+          if (!isStandardQuality) {
             showerRef.current = { active: true, until: Date.now() + 8000 };
             meteorQueueRef.current += 4;
           }
           break;
         case "session-error":
           // Error → aurora
-          if (!isLowQuality) {
+          if (!isStandardQuality) {
             auroraRef.current = {
               active: true,
               startTime: performance.now() / 1000,
@@ -125,12 +125,12 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
           break;
         case "command-executed":
           // Command done → single meteor
-          if (!isLowQuality && Math.random() < 0.4) meteorQueueRef.current += 1;
+          if (!isStandardQuality && Math.random() < 0.4) meteorQueueRef.current += 1;
           break;
       }
     });
     return unsub;
-  }, [isLowQuality]);
+  }, [isStandardQuality]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -138,9 +138,9 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const dpr = Math.min(window.devicePixelRatio || 1, isLowQuality ? 1 : 1.5);
+    const dpr = Math.min(window.devicePixelRatio || 1, isStandardQuality ? 1 : 1.5);
     const activeLayers = layersForQuality(renderQuality);
-    const minFrameInterval = isLowQuality ? 1000 / 30 : 0;
+    const minFrameInterval = isStandardQuality ? 1000 / 30 : 0;
     let w = 0, h = 0;
     let lastDraw = 0;
 
@@ -257,7 +257,7 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
     function onMouseMove(e: MouseEvent) {
       if (w > 0 && h > 0) mouseRef.current = { x: e.clientX / w, y: e.clientY / h };
     }
-    if (!isLowQuality) window.addEventListener("mousemove", onMouseMove);
+    if (!isStandardQuality) window.addEventListener("mousemove", onMouseMove);
 
     let lastTime = performance.now();
     function tick(now: number) {
@@ -280,11 +280,11 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
       ctx!.save();
       ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx!.clearRect(0, 0, w, h);
-      if (!isLowQuality) drawGalacticVeil(ctx!, w, h, t, fa, breath, mx, my, variant);
+      if (!isStandardQuality) drawGalacticVeil(ctx!, w, h, t, fa, breath, mx, my, variant);
 
       // ── L4 nebula particles ──
       const l4Stars = starsRef.current[4];
-      if (!isLowQuality && l4Stars) {
+      if (!isStandardQuality && l4Stars) {
         for (const s of l4Stars) {
           const nx = s.x + Math.sin(t * 0.15 + s.twinklePhase) * s.r * 1.5;
           const ny = s.y + Math.cos(t * 0.12 + s.twinklePhase) * s.r * 1.5;
@@ -348,7 +348,7 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
           ctx!.fillStyle = hsl;
           ctx!.beginPath(); ctx!.arc(px, py, s.r, 0, Math.PI * 2); ctx!.fill();
 
-          if (!isLowQuality && s.r > 1.8 && a > 0.36) {
+          if (!isStandardQuality && s.r > 1.8 && a > 0.36) {
             const glowA = a * 0.2;
             const glowGrad = ctx!.createRadialGradient(px, py, s.r * 0.3, px, py, s.r * 2.5);
             glowGrad.addColorStop(0, `hsla(${s.h}, ${s.s}%, ${s.l}%, ${glowA.toFixed(3)})`);
@@ -357,7 +357,7 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
             ctx!.beginPath(); ctx!.arc(px, py, s.r * 2.5, 0, Math.PI * 2); ctx!.fill();
           }
 
-          if (!isLowQuality && s.hasFlare && a > 0.46) {
+          if (!isStandardQuality && s.hasFlare && a > 0.46) {
             const flareAlpha = a * 0.06; const flareLen = s.r * 4;
             for (const angle of [0, Math.PI / 2]) {
               const cos = Math.cos(angle), sin = Math.sin(angle);
@@ -379,10 +379,10 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
 
       // ── Event-triggered meteors ──
       const nowMs = Date.now();
-      const inShower = !isLowQuality && showerRef.current.active && nowMs < showerRef.current.until;
+      const inShower = !isStandardQuality && showerRef.current.active && nowMs < showerRef.current.until;
 
       // Process meteor queue
-      while (!isLowQuality && meteorQueueRef.current > 0) {
+      while (!isStandardQuality && meteorQueueRef.current > 0) {
         spawnMeteor(inShower);
         meteorQueueRef.current--;
         if (inShower && shootersRef.current.length >= 8) break;
@@ -394,7 +394,7 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
       }
 
       // Render shooters + trail particles
-      for (let i = shootersRef.current.length - 1; !isLowQuality && i >= 0; i--) {
+      for (let i = shootersRef.current.length - 1; !isStandardQuality && i >= 0; i--) {
         const ss = shootersRef.current[i];
         ss.life += dt;
         const rt = ss.life / ss.duration;
@@ -438,7 +438,7 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
       }
 
       // Render trail fragments (after shooters, so they render behind the head)
-      if (!isLowQuality) {
+      if (!isStandardQuality) {
         for (const ss of shootersRef.current) {
           for (let j = ss.trailParts.length - 1; j >= 0; j--) {
             const tp = ss.trailParts[j];
@@ -453,7 +453,7 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
       }
 
       // ── Aurora ──
-      if (!isLowQuality && auroraRef.current.active) {
+      if (!isStandardQuality && auroraRef.current.active) {
         const au = auroraRef.current;
         const at = t - au.startTime;
         if (at > au.duration) { au.active = false; }
@@ -488,9 +488,9 @@ export default function StarfieldBackground({ variant = "brand" }: StarfieldBack
     return () => {
       cancelAnimationFrame(rafRef.current);
       window.removeEventListener("resize", resize);
-      if (!isLowQuality) window.removeEventListener("mousemove", onMouseMove);
+      if (!isStandardQuality) window.removeEventListener("mousemove", onMouseMove);
     };
-  }, [isLowQuality, renderQuality, variant]);
+  }, [isStandardQuality, renderQuality, variant]);
 
   const overlayBackground = variant === "app"
     ? [

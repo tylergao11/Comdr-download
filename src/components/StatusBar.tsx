@@ -66,16 +66,16 @@ export default function StatusBar() {
       <span className="statusbar__quality" role="group" aria-label="渲染质量">
         <button
           type="button"
-          className={`statusbar__quality-option${renderQuality === "standard" ? " statusbar__quality-option--active" : ""}`}
-          onClick={() => switchRenderQuality("standard")}
+          className={`statusbar__quality-option${renderQuality === "enhanced" ? " statusbar__quality-option--active" : ""}`}
+          onClick={() => switchRenderQuality("enhanced")}
           title="增强效果"
         >
           增强
         </button>
         <button
           type="button"
-          className={`statusbar__quality-option${renderQuality === "low" ? " statusbar__quality-option--active" : ""}`}
-          onClick={() => switchRenderQuality("low")}
+          className={`statusbar__quality-option${renderQuality === "standard" ? " statusbar__quality-option--active" : ""}`}
+          onClick={() => switchRenderQuality("standard")}
           title="标准性能"
         >
           标准

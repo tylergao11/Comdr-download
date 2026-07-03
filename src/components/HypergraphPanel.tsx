@@ -8,6 +8,7 @@ import StarfieldBackground from "./StarfieldBackground";
 import SceneTreeOverlay from "./SceneTreeOverlay";
 import DslStream from "./DslStream";
 import PerspectiveSwitcher from "./PerspectiveSwitcher";
+import PanelCloseButton from "./PanelCloseButton";
 
 const KIND_ICONS: Record<string, string> = {
   document: "✧", node: "✦", component: "◆", script: "⌁", method: "↯", asset: "◇",
@@ -272,7 +273,7 @@ export default function HypergraphPanel() {
               <span>拖拽</span><span>平移画布</span>
               <span>?</span><span>显示此帮助</span>
             </div>
-            <div className="help-panel__close" onClick={() => setShowHelp(false)}>✕</div>
+            <PanelCloseButton onClick={() => setShowHelp(false)} />
           </div>
         </div>
       )}
