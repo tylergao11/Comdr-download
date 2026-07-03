@@ -1,0 +1,2796 @@
+{
+  "schema": "Comdr.hypergraph.v3",
+  "builtAt": "2026-07-03T02:29:28.786Z",
+  "projectHash": "Comdr.hypergraph.v3|builder:8d0ed23|epoch:2026-07-02.top-level-symbols|D:/HelloWorld|64|114047448656539|1783045548960.7737",
+  "projectPath": "D:/HelloWorld",
+  "nodes": [
+    {
+      "id": "document:scene/main.scene",
+      "label": "scene/main",
+      "kind": "document",
+      "namespace": "scene/main.scene",
+      "originId": "scene/main.scene",
+      "props": {
+        "docKind": "scene"
+      }
+    },
+    {
+      "id": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "label": "main",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/main",
+      "originId": "7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "props": {
+        "nodeType": "cc.Scene",
+        "fileId": "7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+        "docPath": "scene/main.scene",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:c0y6F5f+pAvI805TdmxIjx",
+      "label": "Main Light",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Main Light",
+      "originId": "c0y6F5f+pAvI805TdmxIjx",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "c0y6F5f+pAvI805TdmxIjx",
+        "docPath": "scene/main.scene",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:c9DMICJLFO5IeO07EPon7U",
+      "label": "Main Camera",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Main Camera",
+      "originId": "c9DMICJLFO5IeO07EPon7U",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "c9DMICJLFO5IeO07EPon7U",
+        "docPath": "scene/main.scene",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:26LvC5hbxAuJZ9Jl2SB/IV",
+      "label": "Node",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Node",
+      "originId": "26LvC5hbxAuJZ9Jl2SB/IV",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "26LvC5hbxAuJZ9Jl2SB/IV",
+        "docPath": "scene/main.scene",
+        "layer": 0,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:6dMvPN2t1B66O9Zc3HG8dr",
+      "label": "Node",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Node",
+      "originId": "6dMvPN2t1B66O9Zc3HG8dr",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "6dMvPN2t1B66O9Zc3HG8dr",
+        "docPath": "scene/main.scene",
+        "layer": 0,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:ecLljgNjFDCbZT7SkuNfld",
+      "label": "main",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/main",
+      "originId": "ecLljgNjFDCbZT7SkuNfld",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "ecLljgNjFDCbZT7SkuNfld",
+        "docPath": "scene/main.scene",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw",
+      "label": "Game",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Game",
+      "originId": "VXNZG57sG6jm5KHuA0rLJw",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "VXNZG57sG6jm5KHuA0rLJw",
+        "docPath": "scene/main.scene",
+        "layer": 1,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw",
+      "label": "Cat",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Cat",
+      "originId": "8IkN4CeH8nnitPh4taxgQw",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "8IkN4CeH8nnitPh4taxgQw",
+        "docPath": "scene/main.scene",
+        "layer": 33554432,
+        "active": true
+      }
+    },
+    {
+      "id": "component:scene/main.scene:cc.Sprite:NPT9qN6XHi-fBeIYDm2Mew",
+      "label": "Sprite",
+      "kind": "component",
+      "namespace": "node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw",
+      "originId": "NPT9qN6XHi-fBeIYDm2Mew",
+      "props": {
+        "type": "cc.Sprite",
+        "fileId": "NPT9qN6XHi-fBeIYDm2Mew",
+        "docPath": "scene/main.scene",
+        "isScript": false,
+        "enabled": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA",
+      "label": "Gem",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Gem",
+      "originId": "w1vaWTQA-p_i00oh4BZeVA",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "w1vaWTQA-p_i00oh4BZeVA",
+        "docPath": "scene/main.scene",
+        "layer": 33554432,
+        "active": true
+      }
+    },
+    {
+      "id": "component:scene/main.scene:cc.Sprite:zcORMtBA6y_StKWSTqqyqQ",
+      "label": "Sprite",
+      "kind": "component",
+      "namespace": "node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA",
+      "originId": "zcORMtBA6y_StKWSTqqyqQ",
+      "props": {
+        "type": "cc.Sprite",
+        "fileId": "zcORMtBA6y_StKWSTqqyqQ",
+        "docPath": "scene/main.scene",
+        "isScript": false,
+        "enabled": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ",
+      "label": "Cat",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Cat",
+      "originId": "Md1A4CmrACYJm9OtJ0K3UQ",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "Md1A4CmrACYJm9OtJ0K3UQ",
+        "docPath": "scene/main.scene",
+        "layer": 33554432,
+        "active": true
+      }
+    },
+    {
+      "id": "component:scene/main.scene:cc.Sprite:L65VIQYbapi3yLaMuJEhBg",
+      "label": "Sprite",
+      "kind": "component",
+      "namespace": "node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ",
+      "originId": "L65VIQYbapi3yLaMuJEhBg",
+      "props": {
+        "type": "cc.Sprite",
+        "fileId": "L65VIQYbapi3yLaMuJEhBg",
+        "docPath": "scene/main.scene",
+        "isScript": false,
+        "enabled": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ",
+      "label": "Gem",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Gem",
+      "originId": "n-Wd1PM6vtUfOhaJksCpuQ",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "n-Wd1PM6vtUfOhaJksCpuQ",
+        "docPath": "scene/main.scene",
+        "layer": 33554432,
+        "active": true
+      }
+    },
+    {
+      "id": "component:scene/main.scene:cc.Sprite:IE5OkZjXWLqY-RhkiK2XeQ",
+      "label": "Sprite",
+      "kind": "component",
+      "namespace": "node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ",
+      "originId": "IE5OkZjXWLqY-RhkiK2XeQ",
+      "props": {
+        "type": "cc.Sprite",
+        "fileId": "IE5OkZjXWLqY-RhkiK2XeQ",
+        "docPath": "scene/main.scene",
+        "isScript": false,
+        "enabled": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:Jtv5Hs-dK88J2vtLd_LbRw",
+      "label": "RegTestNode",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/RegTestNode",
+      "originId": "Jtv5Hs-dK88J2vtLd_LbRw",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "Jtv5Hs-dK88J2vtLd_LbRw",
+        "docPath": "scene/main.scene",
+        "layer": 1,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:04bnd5T-6Rq9JlNsQHP0gA",
+      "label": "RegTestNode",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/RegTestNode",
+      "originId": "04bnd5T-6Rq9JlNsQHP0gA",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "04bnd5T-6Rq9JlNsQHP0gA",
+        "docPath": "scene/main.scene",
+        "layer": 1,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:WuRjF_ZFPE5AybClwHkzCA",
+      "label": "Foo",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Foo",
+      "originId": "WuRjF_ZFPE5AybClwHkzCA",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "WuRjF_ZFPE5AybClwHkzCA",
+        "docPath": "scene/main.scene",
+        "layer": 1,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:_WO8qsWsFMSYaAkPo1wFgg",
+      "label": "Bar",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Bar",
+      "originId": "_WO8qsWsFMSYaAkPo1wFgg",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "_WO8qsWsFMSYaAkPo1wFgg",
+        "docPath": "scene/main.scene",
+        "layer": 1,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu",
+      "label": "Canvas",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Canvas",
+      "originId": "deqNjpnNFFJabGK+Q+PkFu",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "deqNjpnNFFJabGK+Q+PkFu",
+        "docPath": "scene/main.scene",
+        "layer": 33554432,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:70xahq7BNJr5TUkPIqczq1",
+      "label": "Camera",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Camera",
+      "originId": "70xahq7BNJr5TUkPIqczq1",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "70xahq7BNJr5TUkPIqczq1",
+        "docPath": "scene/main.scene",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:8d47jW/iVBeYosM007AaQg",
+      "label": "Label",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/Label",
+      "originId": "8d47jW/iVBeYosM007AaQg",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "8d47jW/iVBeYosM007AaQg",
+        "docPath": "scene/main.scene",
+        "layer": 33554432,
+        "active": true
+      }
+    },
+    {
+      "id": "component:scene/main.scene:cc.UITransform:04on92aoVApq9wpmRfXOZf",
+      "label": "UITransform",
+      "kind": "component",
+      "namespace": "node:scene/main.scene:8d47jW/iVBeYosM007AaQg",
+      "originId": "04on92aoVApq9wpmRfXOZf",
+      "props": {
+        "type": "cc.UITransform",
+        "fileId": "04on92aoVApq9wpmRfXOZf",
+        "docPath": "scene/main.scene",
+        "isScript": false,
+        "enabled": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:qoJYt1jVjGMya7YhDesA7g",
+      "label": "CatTest",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/CatTest",
+      "originId": "qoJYt1jVjGMya7YhDesA7g",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "qoJYt1jVjGMya7YhDesA7g",
+        "docPath": "scene/main.scene",
+        "layer": 1,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:h0r59VKpBiva12SEPZFJGw",
+      "label": "CatDiag",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/CatDiag",
+      "originId": "h0r59VKpBiva12SEPZFJGw",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "h0r59VKpBiva12SEPZFJGw",
+        "docPath": "scene/main.scene",
+        "layer": 1,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:TmYnJWP5phJVEbO6zbHJFA",
+      "label": "ComdrMCPTest",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/ComdrMCPTest",
+      "originId": "TmYnJWP5phJVEbO6zbHJFA",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "TmYnJWP5phJVEbO6zbHJFA",
+        "docPath": "scene/main.scene",
+        "layer": 1,
+        "active": true
+      }
+    },
+    {
+      "id": "node:scene/main.scene:fnVQfKnSvOO7WE_fFt_2rQ",
+      "label": "ComdrAuditTest",
+      "kind": "node",
+      "namespace": "document:scene/main.scene/ComdrAuditTest",
+      "originId": "fnVQfKnSvOO7WE_fFt_2rQ",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "fnVQfKnSvOO7WE_fFt_2rQ",
+        "docPath": "scene/main.scene",
+        "layer": 1,
+        "active": true
+      }
+    },
+    {
+      "id": "document:model/helloWorld/grass/grass.prefab",
+      "label": "model/helloWorld/grass/grass",
+      "kind": "document",
+      "namespace": "model/helloWorld/grass/grass.prefab",
+      "originId": "model/helloWorld/grass/grass.prefab",
+      "props": {
+        "docKind": "prefab"
+      }
+    },
+    {
+      "id": "node:model/helloWorld/grass/grass.prefab:fdSk3ayLBOH7saksB95r+y",
+      "label": "grass",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/grass/grass.prefab/grass",
+      "originId": "fdSk3ayLBOH7saksB95r+y",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "fdSk3ayLBOH7saksB95r+y",
+        "docPath": "model/helloWorld/grass/grass.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:model/helloWorld/grass/grass.prefab:b7w6U8zppFX54UJURtAWiT",
+      "label": "RootNode",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/grass/grass.prefab/RootNode",
+      "originId": "b7w6U8zppFX54UJURtAWiT",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "b7w6U8zppFX54UJURtAWiT",
+        "docPath": "model/helloWorld/grass/grass.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:model/helloWorld/grass/grass.prefab:3aIX8gjK5JFK8ATDBKdax8",
+      "label": "grass",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/grass/grass.prefab/grass",
+      "originId": "3aIX8gjK5JFK8ATDBKdax8",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "3aIX8gjK5JFK8ATDBKdax8",
+        "docPath": "model/helloWorld/grass/grass.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "document:model/helloWorld/grass/grassGoup.prefab",
+      "label": "model/helloWorld/grass/grassGoup",
+      "kind": "document",
+      "namespace": "model/helloWorld/grass/grassGoup.prefab",
+      "originId": "model/helloWorld/grass/grassGoup.prefab",
+      "props": {
+        "docKind": "prefab"
+      }
+    },
+    {
+      "id": "node:model/helloWorld/grass/grassGoup.prefab:e5Peksu5tL9peMeABb8/JC",
+      "label": "grassGoup",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/grass/grassGoup.prefab/grassGoup",
+      "originId": "e5Peksu5tL9peMeABb8/JC",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "e5Peksu5tL9peMeABb8/JC",
+        "docPath": "model/helloWorld/grass/grassGoup.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:model/helloWorld/grass/grassGoup.prefab:87M1Av0v5LhZ3LsJOTzwr3",
+      "label": "grass",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/grass/grassGoup.prefab/grass",
+      "originId": "87M1Av0v5LhZ3LsJOTzwr3",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "87M1Av0v5LhZ3LsJOTzwr3",
+        "docPath": "model/helloWorld/grass/grassGoup.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:model/helloWorld/grass/grassGoup.prefab:54SHCY049LyqH1HRGY3ZVR",
+      "label": "RootNode",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/grass/grassGoup.prefab/RootNode",
+      "originId": "54SHCY049LyqH1HRGY3ZVR",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "54SHCY049LyqH1HRGY3ZVR",
+        "docPath": "model/helloWorld/grass/grassGoup.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:model/helloWorld/grass/grassGoup.prefab:5fs1r6h0xEiJFeWVPk8SNl",
+      "label": "grass",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/grass/grassGoup.prefab/grass",
+      "originId": "5fs1r6h0xEiJFeWVPk8SNl",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "5fs1r6h0xEiJFeWVPk8SNl",
+        "docPath": "model/helloWorld/grass/grassGoup.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "document:model/helloWorld/islands.prefab",
+      "label": "model/helloWorld/islands",
+      "kind": "document",
+      "namespace": "model/helloWorld/islands.prefab",
+      "originId": "model/helloWorld/islands.prefab",
+      "props": {
+        "docKind": "prefab"
+      }
+    },
+    {
+      "id": "node:model/helloWorld/islands.prefab:068WXOAs1HrIDx+RBQ6XoV",
+      "label": "RootNode",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/islands.prefab/RootNode",
+      "originId": "068WXOAs1HrIDx+RBQ6XoV",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "068WXOAs1HrIDx+RBQ6XoV",
+        "docPath": "model/helloWorld/islands.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:model/helloWorld/islands.prefab:70dgNwYARPfbvgVcNs+gIQ",
+      "label": "plane01",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/islands.prefab/plane01",
+      "originId": "70dgNwYARPfbvgVcNs+gIQ",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "70dgNwYARPfbvgVcNs+gIQ",
+        "docPath": "model/helloWorld/islands.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:model/helloWorld/islands.prefab:fd517lz3tOuqVWGd5300X6",
+      "label": "stone1",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/islands.prefab/stone1",
+      "originId": "fd517lz3tOuqVWGd5300X6",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "fd517lz3tOuqVWGd5300X6",
+        "docPath": "model/helloWorld/islands.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/",
+      "label": "tree1",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/islands.prefab/tree1",
+      "originId": "1evO3wfhhGVomhJPkvbiM/",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "1evO3wfhhGVomhJPkvbiM/",
+        "docPath": "model/helloWorld/islands.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "component:model/helloWorld/islands.prefab:cc.MeshRenderer:a5Viy6l3VLDpf6gY5yZF+v",
+      "label": "MeshRenderer",
+      "kind": "component",
+      "namespace": "node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/",
+      "originId": "a5Viy6l3VLDpf6gY5yZF+v",
+      "props": {
+        "type": "cc.MeshRenderer",
+        "fileId": "a5Viy6l3VLDpf6gY5yZF+v",
+        "docPath": "model/helloWorld/islands.prefab",
+        "isScript": false,
+        "enabled": true
+      }
+    },
+    {
+      "id": "component:model/helloWorld/islands.prefab:cc.MeshRenderer:e4If/bQrJCsb9D9JopZa2h",
+      "label": "MeshRenderer",
+      "kind": "component",
+      "namespace": "node:model/helloWorld/islands.prefab:91DpAWXZ9CFJ+Wk1gnOU27",
+      "originId": "e4If/bQrJCsb9D9JopZa2h",
+      "props": {
+        "type": "cc.MeshRenderer",
+        "fileId": "e4If/bQrJCsb9D9JopZa2h",
+        "docPath": "model/helloWorld/islands.prefab",
+        "isScript": false,
+        "enabled": true
+      }
+    },
+    {
+      "id": "component:model/helloWorld/islands.prefab:cc.MeshRenderer:d7Vkz0NV5Mn4RUce28JVTp",
+      "label": "MeshRenderer",
+      "kind": "component",
+      "namespace": "node:model/helloWorld/islands.prefab:03YnQPZo5Nc7TYZfZ1EVIK",
+      "originId": "d7Vkz0NV5Mn4RUce28JVTp",
+      "props": {
+        "type": "cc.MeshRenderer",
+        "fileId": "d7Vkz0NV5Mn4RUce28JVTp",
+        "docPath": "model/helloWorld/islands.prefab",
+        "isScript": false,
+        "enabled": true
+      }
+    },
+    {
+      "id": "document:model/helloWorld/soldier.prefab",
+      "label": "model/helloWorld/soldier",
+      "kind": "document",
+      "namespace": "model/helloWorld/soldier.prefab",
+      "originId": "model/helloWorld/soldier.prefab",
+      "props": {
+        "docKind": "prefab"
+      }
+    },
+    {
+      "id": "node:model/helloWorld/soldier.prefab:6dMvPN2t1B66O9Zc3HG8dr",
+      "label": "soldier",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/soldier.prefab/soldier",
+      "originId": "6dMvPN2t1B66O9Zc3HG8dr",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "6dMvPN2t1B66O9Zc3HG8dr",
+        "docPath": "model/helloWorld/soldier.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:model/helloWorld/soldier.prefab:a5uiqiY3JH2IVaNOBBe7fQ",
+      "label": "RootNode",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/soldier.prefab/RootNode",
+      "originId": "a5uiqiY3JH2IVaNOBBe7fQ",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "a5uiqiY3JH2IVaNOBBe7fQ",
+        "docPath": "model/helloWorld/soldier.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4",
+      "label": "soldier",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/soldier.prefab/soldier",
+      "originId": "824q3ldSpHoYl9xi6zWeg4",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "824q3ldSpHoYl9xi6zWeg4",
+        "docPath": "model/helloWorld/soldier.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "component:model/helloWorld/soldier.prefab:cc.SkinnedMeshRenderer:78XZsd31xPjIsSP2888FcN",
+      "label": "SkinnedMeshRenderer",
+      "kind": "component",
+      "namespace": "node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4",
+      "originId": "78XZsd31xPjIsSP2888FcN",
+      "props": {
+        "type": "cc.SkinnedMeshRenderer",
+        "fileId": "78XZsd31xPjIsSP2888FcN",
+        "docPath": "model/helloWorld/soldier.prefab",
+        "isScript": false,
+        "enabled": true
+      }
+    },
+    {
+      "id": "node:model/helloWorld/soldier.prefab:2fgzyRcBxNmZKzBdJpnT0Q",
+      "label": "shield",
+      "kind": "node",
+      "namespace": "document:model/helloWorld/soldier.prefab/shield",
+      "originId": "2fgzyRcBxNmZKzBdJpnT0Q",
+      "props": {
+        "nodeType": "cc.Node",
+        "fileId": "2fgzyRcBxNmZKzBdJpnT0Q",
+        "docPath": "model/helloWorld/soldier.prefab",
+        "layer": 1073741824,
+        "active": true
+      }
+    },
+    {
+      "id": "asset:7bf9df40-4bc9-4e25-8cb0-9a500f949102",
+      "label": "tree.mtl",
+      "kind": "asset",
+      "namespace": "material/tree.mtl",
+      "originId": "material/tree.mtl",
+      "props": {
+        "uuid": "7bf9df40-4bc9-4e25-8cb0-9a500f949102",
+        "path": "material/tree.mtl",
+        "importer": "material"
+      }
+    },
+    {
+      "id": "script:scripts/Cat.ts",
+      "label": "Cat",
+      "kind": "script",
+      "namespace": "scripts/Cat.ts",
+      "originId": "scripts/Cat.ts",
+      "props": {
+        "compressedId": "47c5dnMj2lFNr/MMDM7f8kZ",
+        "methods": [
+          "start",
+          "onDestroy",
+          "onKeyDown",
+          "onKeyUp",
+          "computeMoveDir",
+          "update",
+          "cycleToNextRainbowColor",
+          "applyRainbowColor",
+          "position"
+        ],
+        "properties": []
+      }
+    },
+    {
+      "id": "script:scripts/GameManager.ts",
+      "label": "GameManager",
+      "kind": "script",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "scripts/GameManager.ts",
+      "props": {
+        "compressedId": "2c0903jgy1GmqkxcLGnaGgD",
+        "methods": [
+          "score",
+          "start",
+          "update",
+          "spawnWave",
+          "checkCollisions",
+          "onItemCollected",
+          "loseLife",
+          "gameOver",
+          "onRestart",
+          "updateScoreDisplay",
+          "updateLivesDisplay"
+        ],
+        "properties": [
+          {
+            "name": "itemPrefab"
+          },
+          {
+            "name": "itemContainer"
+          },
+          {
+            "name": "catNode"
+          },
+          {
+            "name": "scoreLabel"
+          },
+          {
+            "name": "livesLabel"
+          },
+          {
+            "name": "gameOverPanel"
+          },
+          {
+            "name": "finalScoreLabel"
+          }
+        ]
+      }
+    },
+    {
+      "id": "script:scripts/main.ts",
+      "label": "main",
+      "kind": "script",
+      "namespace": "scripts/main.ts",
+      "originId": "scripts/main.ts",
+      "props": {
+        "compressedId": "7bf1dq8J4xGBq0ahUG/GcZb",
+        "methods": [
+          "start",
+          "onClick",
+          "update"
+        ],
+        "properties": [
+          {
+            "name": "targetNode"
+          }
+        ]
+      }
+    },
+    {
+      "id": "script:scripts/RainbowItem.ts",
+      "label": "RainbowItem",
+      "kind": "script",
+      "namespace": "scripts/RainbowItem.ts",
+      "originId": "scripts/RainbowItem.ts",
+      "props": {
+        "compressedId": "c8e0fA93F1LXIcfy07alRQ1",
+        "methods": [
+          "start",
+          "update",
+          "tryCollect",
+          "collected",
+          "expire"
+        ],
+        "properties": []
+      }
+    },
+    {
+      "id": "script:scripts/Star.ts",
+      "label": "Star",
+      "kind": "script",
+      "namespace": "scripts/Star.ts",
+      "originId": "scripts/Star.ts",
+      "props": {
+        "compressedId": "85e6bQM7ntEvK/xlBV5Ltvm",
+        "methods": [
+          "init",
+          "update",
+          "onCollect",
+          "fadeOut"
+        ],
+        "properties": []
+      }
+    },
+    {
+      "id": "method:scripts/Cat.ts:start",
+      "label": "start",
+      "kind": "method",
+      "namespace": "scripts/Cat.ts",
+      "originId": "start",
+      "props": {
+        "scriptPath": "scripts/Cat.ts"
+      }
+    },
+    {
+      "id": "method:scripts/Cat.ts:onKeyDown",
+      "label": "onKeyDown",
+      "kind": "method",
+      "namespace": "scripts/Cat.ts",
+      "originId": "onKeyDown",
+      "props": {
+        "scriptPath": "scripts/Cat.ts"
+      }
+    },
+    {
+      "id": "method:scripts/Cat.ts:onKeyUp",
+      "label": "onKeyUp",
+      "kind": "method",
+      "namespace": "scripts/Cat.ts",
+      "originId": "onKeyUp",
+      "props": {
+        "scriptPath": "scripts/Cat.ts"
+      }
+    },
+    {
+      "id": "method:scripts/Cat.ts:computeMoveDir",
+      "label": "computeMoveDir",
+      "kind": "method",
+      "namespace": "scripts/Cat.ts",
+      "originId": "computeMoveDir",
+      "props": {
+        "scriptPath": "scripts/Cat.ts"
+      }
+    },
+    {
+      "id": "method:scripts/Cat.ts:cycleToNextRainbowColor",
+      "label": "cycleToNextRainbowColor",
+      "kind": "method",
+      "namespace": "scripts/Cat.ts",
+      "originId": "cycleToNextRainbowColor",
+      "props": {
+        "scriptPath": "scripts/Cat.ts"
+      }
+    },
+    {
+      "id": "method:scripts/Cat.ts:applyRainbowColor",
+      "label": "applyRainbowColor",
+      "kind": "method",
+      "namespace": "scripts/Cat.ts",
+      "originId": "applyRainbowColor",
+      "props": {
+        "scriptPath": "scripts/Cat.ts"
+      }
+    },
+    {
+      "id": "method:scripts/GameManager.ts:score",
+      "label": "score",
+      "kind": "method",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "score",
+      "props": {
+        "scriptPath": "scripts/GameManager.ts"
+      }
+    },
+    {
+      "id": "method:scripts/GameManager.ts:start",
+      "label": "start",
+      "kind": "method",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "start",
+      "props": {
+        "scriptPath": "scripts/GameManager.ts"
+      }
+    },
+    {
+      "id": "method:scripts/GameManager.ts:update",
+      "label": "update",
+      "kind": "method",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "update",
+      "props": {
+        "scriptPath": "scripts/GameManager.ts"
+      }
+    },
+    {
+      "id": "method:scripts/GameManager.ts:spawnWave",
+      "label": "spawnWave",
+      "kind": "method",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "spawnWave",
+      "props": {
+        "scriptPath": "scripts/GameManager.ts"
+      }
+    },
+    {
+      "id": "method:scripts/GameManager.ts:checkCollisions",
+      "label": "checkCollisions",
+      "kind": "method",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "checkCollisions",
+      "props": {
+        "scriptPath": "scripts/GameManager.ts"
+      }
+    },
+    {
+      "id": "method:scripts/GameManager.ts:onItemCollected",
+      "label": "onItemCollected",
+      "kind": "method",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "onItemCollected",
+      "props": {
+        "scriptPath": "scripts/GameManager.ts"
+      }
+    },
+    {
+      "id": "method:scripts/GameManager.ts:loseLife",
+      "label": "loseLife",
+      "kind": "method",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "loseLife",
+      "props": {
+        "scriptPath": "scripts/GameManager.ts"
+      }
+    },
+    {
+      "id": "method:scripts/GameManager.ts:gameOver",
+      "label": "gameOver",
+      "kind": "method",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "gameOver",
+      "props": {
+        "scriptPath": "scripts/GameManager.ts"
+      }
+    },
+    {
+      "id": "method:scripts/GameManager.ts:onRestart",
+      "label": "onRestart",
+      "kind": "method",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "onRestart",
+      "props": {
+        "scriptPath": "scripts/GameManager.ts"
+      }
+    },
+    {
+      "id": "method:scripts/GameManager.ts:updateScoreDisplay",
+      "label": "updateScoreDisplay",
+      "kind": "method",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "updateScoreDisplay",
+      "props": {
+        "scriptPath": "scripts/GameManager.ts"
+      }
+    },
+    {
+      "id": "method:scripts/GameManager.ts:updateLivesDisplay",
+      "label": "updateLivesDisplay",
+      "kind": "method",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "updateLivesDisplay",
+      "props": {
+        "scriptPath": "scripts/GameManager.ts"
+      }
+    },
+    {
+      "id": "method:scripts/main.ts:start",
+      "label": "start",
+      "kind": "method",
+      "namespace": "scripts/main.ts",
+      "originId": "start",
+      "props": {
+        "scriptPath": "scripts/main.ts"
+      }
+    },
+    {
+      "id": "method:scripts/main.ts:onClick",
+      "label": "onClick",
+      "kind": "method",
+      "namespace": "scripts/main.ts",
+      "originId": "onClick",
+      "props": {
+        "scriptPath": "scripts/main.ts"
+      }
+    },
+    {
+      "id": "method:scripts/RainbowItem.ts:start",
+      "label": "start",
+      "kind": "method",
+      "namespace": "scripts/RainbowItem.ts",
+      "originId": "start",
+      "props": {
+        "scriptPath": "scripts/RainbowItem.ts"
+      }
+    },
+    {
+      "id": "method:scripts/RainbowItem.ts:update",
+      "label": "update",
+      "kind": "method",
+      "namespace": "scripts/RainbowItem.ts",
+      "originId": "update",
+      "props": {
+        "scriptPath": "scripts/RainbowItem.ts"
+      }
+    },
+    {
+      "id": "method:scripts/RainbowItem.ts:expire",
+      "label": "expire",
+      "kind": "method",
+      "namespace": "scripts/RainbowItem.ts",
+      "originId": "expire",
+      "props": {
+        "scriptPath": "scripts/RainbowItem.ts"
+      }
+    },
+    {
+      "id": "method:scripts/Star.ts:update",
+      "label": "update",
+      "kind": "method",
+      "namespace": "scripts/Star.ts",
+      "originId": "update",
+      "props": {
+        "scriptPath": "scripts/Star.ts"
+      }
+    },
+    {
+      "id": "method:scripts/Star.ts:onCollect",
+      "label": "onCollect",
+      "kind": "method",
+      "namespace": "scripts/Star.ts",
+      "originId": "onCollect",
+      "props": {
+        "scriptPath": "scripts/Star.ts"
+      }
+    },
+    {
+      "id": "method:scripts/Star.ts:fadeOut",
+      "label": "fadeOut",
+      "kind": "method",
+      "namespace": "scripts/Star.ts",
+      "originId": "fadeOut",
+      "props": {
+        "scriptPath": "scripts/Star.ts"
+      }
+    },
+    {
+      "id": "stateField:scripts/GameManager.ts:GameManager.itemPrefab",
+      "label": "GameManager.itemPrefab",
+      "kind": "stateField",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "GameManager.itemPrefab",
+      "props": {
+        "managerName": "GameManager",
+        "fieldName": "itemPrefab",
+        "stateDomain": "itemPrefab",
+        "evidenceRole": "state-field"
+      }
+    },
+    {
+      "id": "stateField:scripts/GameManager.ts:GameManager.itemContainer",
+      "label": "GameManager.itemContainer",
+      "kind": "stateField",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "GameManager.itemContainer",
+      "props": {
+        "managerName": "GameManager",
+        "fieldName": "itemContainer",
+        "stateDomain": "itemContainer",
+        "evidenceRole": "state-field"
+      }
+    },
+    {
+      "id": "stateField:scripts/GameManager.ts:GameManager.catNode",
+      "label": "GameManager.catNode",
+      "kind": "stateField",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "GameManager.catNode",
+      "props": {
+        "managerName": "GameManager",
+        "fieldName": "catNode",
+        "stateDomain": "catNode",
+        "evidenceRole": "state-field"
+      }
+    },
+    {
+      "id": "stateField:scripts/GameManager.ts:GameManager.scoreLabel",
+      "label": "GameManager.scoreLabel",
+      "kind": "stateField",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "GameManager.scoreLabel",
+      "props": {
+        "managerName": "GameManager",
+        "fieldName": "scoreLabel",
+        "stateDomain": "scoreLabel",
+        "evidenceRole": "state-field"
+      }
+    },
+    {
+      "id": "stateField:scripts/GameManager.ts:GameManager.livesLabel",
+      "label": "GameManager.livesLabel",
+      "kind": "stateField",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "GameManager.livesLabel",
+      "props": {
+        "managerName": "GameManager",
+        "fieldName": "livesLabel",
+        "stateDomain": "livesLabel",
+        "evidenceRole": "state-field"
+      }
+    },
+    {
+      "id": "stateField:scripts/GameManager.ts:GameManager.gameOverPanel",
+      "label": "GameManager.gameOverPanel",
+      "kind": "stateField",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "GameManager.gameOverPanel",
+      "props": {
+        "managerName": "GameManager",
+        "fieldName": "gameOverPanel",
+        "stateDomain": "gameOverPanel",
+        "evidenceRole": "state-field"
+      }
+    },
+    {
+      "id": "stateField:scripts/GameManager.ts:GameManager.finalScoreLabel",
+      "label": "GameManager.finalScoreLabel",
+      "kind": "stateField",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "GameManager.finalScoreLabel",
+      "props": {
+        "managerName": "GameManager",
+        "fieldName": "finalScoreLabel",
+        "stateDomain": "finalScoreLabel",
+        "evidenceRole": "state-field"
+      }
+    },
+    {
+      "id": "stateField:scripts/GameManager.ts:GameManager._score",
+      "label": "GameManager._score",
+      "kind": "stateField",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "GameManager._score",
+      "props": {
+        "managerName": "GameManager",
+        "fieldName": "_score",
+        "stateDomain": "_score",
+        "evidenceRole": "state-field"
+      }
+    },
+    {
+      "id": "stateField:scripts/GameManager.ts:GameManager._lives",
+      "label": "GameManager._lives",
+      "kind": "stateField",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "GameManager._lives",
+      "props": {
+        "managerName": "GameManager",
+        "fieldName": "_lives",
+        "stateDomain": "_lives",
+        "evidenceRole": "state-field"
+      }
+    },
+    {
+      "id": "stateField:scripts/GameManager.ts:GameManager._spawnTimer",
+      "label": "GameManager._spawnTimer",
+      "kind": "stateField",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "GameManager._spawnTimer",
+      "props": {
+        "managerName": "GameManager",
+        "fieldName": "_spawnTimer",
+        "stateDomain": "_spawnTimer",
+        "evidenceRole": "state-field"
+      }
+    },
+    {
+      "id": "stateField:scripts/GameManager.ts:GameManager._gameOver",
+      "label": "GameManager._gameOver",
+      "kind": "stateField",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "GameManager._gameOver",
+      "props": {
+        "managerName": "GameManager",
+        "fieldName": "_gameOver",
+        "stateDomain": "_gameOver",
+        "evidenceRole": "state-field"
+      }
+    },
+    {
+      "id": "event:Input.EventType.KEY_DOWN",
+      "label": "Input.EventType.KEY_DOWN",
+      "kind": "event",
+      "namespace": "scripts/Cat.ts",
+      "originId": "Input.EventType.KEY_DOWN",
+      "props": {
+        "symbol": "Input.EventType.KEY_DOWN",
+        "evidenceRole": "event"
+      }
+    },
+    {
+      "id": "event:Input.EventType.KEY_UP",
+      "label": "Input.EventType.KEY_UP",
+      "kind": "event",
+      "namespace": "scripts/Cat.ts",
+      "originId": "Input.EventType.KEY_UP",
+      "props": {
+        "symbol": "Input.EventType.KEY_UP",
+        "evidenceRole": "event"
+      }
+    },
+    {
+      "id": "event:Button.EventType.CLICK",
+      "label": "Button.EventType.CLICK",
+      "kind": "event",
+      "namespace": "scripts/GameManager.ts",
+      "originId": "Button.EventType.CLICK",
+      "props": {
+        "symbol": "Button.EventType.CLICK",
+        "evidenceRole": "event"
+      }
+    },
+    {
+      "id": "event:\"click\"",
+      "label": "\"click\"",
+      "kind": "event",
+      "namespace": "scripts/main.ts",
+      "originId": "\"click\"",
+      "props": {
+        "symbol": "\"click\"",
+        "evidenceRole": "event"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e:belongsTo:node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb>document:scene/main.scene",
+      "source": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:c0y6F5f+pAvI805TdmxIjx>document:scene/main.scene",
+      "source": "node:scene/main.scene:c0y6F5f+pAvI805TdmxIjx",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:c0y6F5f+pAvI805TdmxIjx>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:c0y6F5f+pAvI805TdmxIjx",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:c9DMICJLFO5IeO07EPon7U>document:scene/main.scene",
+      "source": "node:scene/main.scene:c9DMICJLFO5IeO07EPon7U",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:c9DMICJLFO5IeO07EPon7U>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:c9DMICJLFO5IeO07EPon7U",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:26LvC5hbxAuJZ9Jl2SB/IV>document:scene/main.scene",
+      "source": "node:scene/main.scene:26LvC5hbxAuJZ9Jl2SB/IV",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:26LvC5hbxAuJZ9Jl2SB/IV>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:26LvC5hbxAuJZ9Jl2SB/IV",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:6dMvPN2t1B66O9Zc3HG8dr>document:scene/main.scene",
+      "source": "node:scene/main.scene:6dMvPN2t1B66O9Zc3HG8dr",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:6dMvPN2t1B66O9Zc3HG8dr>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:6dMvPN2t1B66O9Zc3HG8dr",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:ecLljgNjFDCbZT7SkuNfld>document:scene/main.scene",
+      "source": "node:scene/main.scene:ecLljgNjFDCbZT7SkuNfld",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:ecLljgNjFDCbZT7SkuNfld>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:ecLljgNjFDCbZT7SkuNfld",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw>document:scene/main.scene",
+      "source": "node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw>document:scene/main.scene",
+      "source": "node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:component:scene/main.scene:cc.Sprite:NPT9qN6XHi-fBeIYDm2Mew>node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw",
+      "source": "component:scene/main.scene:cc.Sprite:NPT9qN6XHi-fBeIYDm2Mew",
+      "target": "node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw>node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw",
+      "source": "node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw",
+      "target": "node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA>document:scene/main.scene",
+      "source": "node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:component:scene/main.scene:cc.Sprite:zcORMtBA6y_StKWSTqqyqQ>node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA",
+      "source": "component:scene/main.scene:cc.Sprite:zcORMtBA6y_StKWSTqqyqQ",
+      "target": "node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA>node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw",
+      "source": "node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA",
+      "target": "node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ>document:scene/main.scene",
+      "source": "node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:component:scene/main.scene:cc.Sprite:L65VIQYbapi3yLaMuJEhBg>node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ",
+      "source": "component:scene/main.scene:cc.Sprite:L65VIQYbapi3yLaMuJEhBg",
+      "target": "node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ>node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw",
+      "source": "node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ",
+      "target": "node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ>document:scene/main.scene",
+      "source": "node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:component:scene/main.scene:cc.Sprite:IE5OkZjXWLqY-RhkiK2XeQ>node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ",
+      "source": "component:scene/main.scene:cc.Sprite:IE5OkZjXWLqY-RhkiK2XeQ",
+      "target": "node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ>node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw",
+      "source": "node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ",
+      "target": "node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:VXNZG57sG6jm5KHuA0rLJw",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:Jtv5Hs-dK88J2vtLd_LbRw>document:scene/main.scene",
+      "source": "node:scene/main.scene:Jtv5Hs-dK88J2vtLd_LbRw",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:Jtv5Hs-dK88J2vtLd_LbRw>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:Jtv5Hs-dK88J2vtLd_LbRw",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:04bnd5T-6Rq9JlNsQHP0gA>document:scene/main.scene",
+      "source": "node:scene/main.scene:04bnd5T-6Rq9JlNsQHP0gA",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:04bnd5T-6Rq9JlNsQHP0gA>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:04bnd5T-6Rq9JlNsQHP0gA",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:WuRjF_ZFPE5AybClwHkzCA>document:scene/main.scene",
+      "source": "node:scene/main.scene:WuRjF_ZFPE5AybClwHkzCA",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:WuRjF_ZFPE5AybClwHkzCA>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:WuRjF_ZFPE5AybClwHkzCA",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:_WO8qsWsFMSYaAkPo1wFgg>document:scene/main.scene",
+      "source": "node:scene/main.scene:_WO8qsWsFMSYaAkPo1wFgg",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:_WO8qsWsFMSYaAkPo1wFgg>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:_WO8qsWsFMSYaAkPo1wFgg",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu>document:scene/main.scene",
+      "source": "node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:70xahq7BNJr5TUkPIqczq1>document:scene/main.scene",
+      "source": "node:scene/main.scene:70xahq7BNJr5TUkPIqczq1",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:70xahq7BNJr5TUkPIqczq1>node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu",
+      "source": "node:scene/main.scene:70xahq7BNJr5TUkPIqczq1",
+      "target": "node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:8d47jW/iVBeYosM007AaQg>document:scene/main.scene",
+      "source": "node:scene/main.scene:8d47jW/iVBeYosM007AaQg",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:component:scene/main.scene:cc.UITransform:04on92aoVApq9wpmRfXOZf>node:scene/main.scene:8d47jW/iVBeYosM007AaQg",
+      "source": "component:scene/main.scene:cc.UITransform:04on92aoVApq9wpmRfXOZf",
+      "target": "node:scene/main.scene:8d47jW/iVBeYosM007AaQg",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:8d47jW/iVBeYosM007AaQg>node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu",
+      "source": "node:scene/main.scene:8d47jW/iVBeYosM007AaQg",
+      "target": "node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:qoJYt1jVjGMya7YhDesA7g>document:scene/main.scene",
+      "source": "node:scene/main.scene:qoJYt1jVjGMya7YhDesA7g",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:qoJYt1jVjGMya7YhDesA7g>node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu",
+      "source": "node:scene/main.scene:qoJYt1jVjGMya7YhDesA7g",
+      "target": "node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:h0r59VKpBiva12SEPZFJGw>document:scene/main.scene",
+      "source": "node:scene/main.scene:h0r59VKpBiva12SEPZFJGw",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:h0r59VKpBiva12SEPZFJGw>node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu",
+      "source": "node:scene/main.scene:h0r59VKpBiva12SEPZFJGw",
+      "target": "node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:deqNjpnNFFJabGK+Q+PkFu",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:TmYnJWP5phJVEbO6zbHJFA>document:scene/main.scene",
+      "source": "node:scene/main.scene:TmYnJWP5phJVEbO6zbHJFA",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:TmYnJWP5phJVEbO6zbHJFA>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:TmYnJWP5phJVEbO6zbHJFA",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:fnVQfKnSvOO7WE_fFt_2rQ>document:scene/main.scene",
+      "source": "node:scene/main.scene:fnVQfKnSvOO7WE_fFt_2rQ",
+      "target": "document:scene/main.scene",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:scene/main.scene:fnVQfKnSvOO7WE_fFt_2rQ>node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "source": "node:scene/main.scene:fnVQfKnSvOO7WE_fFt_2rQ",
+      "target": "node:scene/main.scene:7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grass.prefab:fdSk3ayLBOH7saksB95r+y>document:model/helloWorld/grass/grass.prefab",
+      "source": "node:model/helloWorld/grass/grass.prefab:fdSk3ayLBOH7saksB95r+y",
+      "target": "document:model/helloWorld/grass/grass.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grass.prefab:b7w6U8zppFX54UJURtAWiT>document:model/helloWorld/grass/grass.prefab",
+      "source": "node:model/helloWorld/grass/grass.prefab:b7w6U8zppFX54UJURtAWiT",
+      "target": "document:model/helloWorld/grass/grass.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grass.prefab:3aIX8gjK5JFK8ATDBKdax8>document:model/helloWorld/grass/grass.prefab",
+      "source": "node:model/helloWorld/grass/grass.prefab:3aIX8gjK5JFK8ATDBKdax8",
+      "target": "document:model/helloWorld/grass/grass.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grass.prefab:3aIX8gjK5JFK8ATDBKdax8>node:model/helloWorld/grass/grass.prefab:b7w6U8zppFX54UJURtAWiT",
+      "source": "node:model/helloWorld/grass/grass.prefab:3aIX8gjK5JFK8ATDBKdax8",
+      "target": "node:model/helloWorld/grass/grass.prefab:b7w6U8zppFX54UJURtAWiT",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grass.prefab:b7w6U8zppFX54UJURtAWiT>node:model/helloWorld/grass/grass.prefab:fdSk3ayLBOH7saksB95r+y",
+      "source": "node:model/helloWorld/grass/grass.prefab:b7w6U8zppFX54UJURtAWiT",
+      "target": "node:model/helloWorld/grass/grass.prefab:fdSk3ayLBOH7saksB95r+y",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grassGoup.prefab:e5Peksu5tL9peMeABb8/JC>document:model/helloWorld/grass/grassGoup.prefab",
+      "source": "node:model/helloWorld/grass/grassGoup.prefab:e5Peksu5tL9peMeABb8/JC",
+      "target": "document:model/helloWorld/grass/grassGoup.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grassGoup.prefab:87M1Av0v5LhZ3LsJOTzwr3>document:model/helloWorld/grass/grassGoup.prefab",
+      "source": "node:model/helloWorld/grass/grassGoup.prefab:87M1Av0v5LhZ3LsJOTzwr3",
+      "target": "document:model/helloWorld/grass/grassGoup.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grassGoup.prefab:54SHCY049LyqH1HRGY3ZVR>document:model/helloWorld/grass/grassGoup.prefab",
+      "source": "node:model/helloWorld/grass/grassGoup.prefab:54SHCY049LyqH1HRGY3ZVR",
+      "target": "document:model/helloWorld/grass/grassGoup.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grassGoup.prefab:5fs1r6h0xEiJFeWVPk8SNl>document:model/helloWorld/grass/grassGoup.prefab",
+      "source": "node:model/helloWorld/grass/grassGoup.prefab:5fs1r6h0xEiJFeWVPk8SNl",
+      "target": "document:model/helloWorld/grass/grassGoup.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grassGoup.prefab:5fs1r6h0xEiJFeWVPk8SNl>node:model/helloWorld/grass/grassGoup.prefab:54SHCY049LyqH1HRGY3ZVR",
+      "source": "node:model/helloWorld/grass/grassGoup.prefab:5fs1r6h0xEiJFeWVPk8SNl",
+      "target": "node:model/helloWorld/grass/grassGoup.prefab:54SHCY049LyqH1HRGY3ZVR",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grassGoup.prefab:54SHCY049LyqH1HRGY3ZVR>node:model/helloWorld/grass/grassGoup.prefab:87M1Av0v5LhZ3LsJOTzwr3",
+      "source": "node:model/helloWorld/grass/grassGoup.prefab:54SHCY049LyqH1HRGY3ZVR",
+      "target": "node:model/helloWorld/grass/grassGoup.prefab:87M1Av0v5LhZ3LsJOTzwr3",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/grass/grassGoup.prefab:87M1Av0v5LhZ3LsJOTzwr3>node:model/helloWorld/grass/grassGoup.prefab:e5Peksu5tL9peMeABb8/JC",
+      "source": "node:model/helloWorld/grass/grassGoup.prefab:87M1Av0v5LhZ3LsJOTzwr3",
+      "target": "node:model/helloWorld/grass/grassGoup.prefab:e5Peksu5tL9peMeABb8/JC",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/islands.prefab:068WXOAs1HrIDx+RBQ6XoV>document:model/helloWorld/islands.prefab",
+      "source": "node:model/helloWorld/islands.prefab:068WXOAs1HrIDx+RBQ6XoV",
+      "target": "document:model/helloWorld/islands.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/islands.prefab:70dgNwYARPfbvgVcNs+gIQ>document:model/helloWorld/islands.prefab",
+      "source": "node:model/helloWorld/islands.prefab:70dgNwYARPfbvgVcNs+gIQ",
+      "target": "document:model/helloWorld/islands.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/islands.prefab:70dgNwYARPfbvgVcNs+gIQ>node:model/helloWorld/islands.prefab:068WXOAs1HrIDx+RBQ6XoV",
+      "source": "node:model/helloWorld/islands.prefab:70dgNwYARPfbvgVcNs+gIQ",
+      "target": "node:model/helloWorld/islands.prefab:068WXOAs1HrIDx+RBQ6XoV",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/islands.prefab:fd517lz3tOuqVWGd5300X6>document:model/helloWorld/islands.prefab",
+      "source": "node:model/helloWorld/islands.prefab:fd517lz3tOuqVWGd5300X6",
+      "target": "document:model/helloWorld/islands.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/islands.prefab:fd517lz3tOuqVWGd5300X6>node:model/helloWorld/islands.prefab:068WXOAs1HrIDx+RBQ6XoV",
+      "source": "node:model/helloWorld/islands.prefab:fd517lz3tOuqVWGd5300X6",
+      "target": "node:model/helloWorld/islands.prefab:068WXOAs1HrIDx+RBQ6XoV",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/>document:model/helloWorld/islands.prefab",
+      "source": "node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/",
+      "target": "document:model/helloWorld/islands.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:component:model/helloWorld/islands.prefab:cc.MeshRenderer:a5Viy6l3VLDpf6gY5yZF+v>node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/",
+      "source": "component:model/helloWorld/islands.prefab:cc.MeshRenderer:a5Viy6l3VLDpf6gY5yZF+v",
+      "target": "node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/>node:model/helloWorld/islands.prefab:068WXOAs1HrIDx+RBQ6XoV",
+      "source": "node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/",
+      "target": "node:model/helloWorld/islands.prefab:068WXOAs1HrIDx+RBQ6XoV",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/soldier.prefab:6dMvPN2t1B66O9Zc3HG8dr>document:model/helloWorld/soldier.prefab",
+      "source": "node:model/helloWorld/soldier.prefab:6dMvPN2t1B66O9Zc3HG8dr",
+      "target": "document:model/helloWorld/soldier.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/soldier.prefab:a5uiqiY3JH2IVaNOBBe7fQ>document:model/helloWorld/soldier.prefab",
+      "source": "node:model/helloWorld/soldier.prefab:a5uiqiY3JH2IVaNOBBe7fQ",
+      "target": "document:model/helloWorld/soldier.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4>document:model/helloWorld/soldier.prefab",
+      "source": "node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4",
+      "target": "document:model/helloWorld/soldier.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:component:model/helloWorld/soldier.prefab:cc.SkinnedMeshRenderer:78XZsd31xPjIsSP2888FcN>node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4",
+      "source": "component:model/helloWorld/soldier.prefab:cc.SkinnedMeshRenderer:78XZsd31xPjIsSP2888FcN",
+      "target": "node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4>node:model/helloWorld/soldier.prefab:a5uiqiY3JH2IVaNOBBe7fQ",
+      "source": "node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4",
+      "target": "node:model/helloWorld/soldier.prefab:a5uiqiY3JH2IVaNOBBe7fQ",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/soldier.prefab:2fgzyRcBxNmZKzBdJpnT0Q>document:model/helloWorld/soldier.prefab",
+      "source": "node:model/helloWorld/soldier.prefab:2fgzyRcBxNmZKzBdJpnT0Q",
+      "target": "document:model/helloWorld/soldier.prefab",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/soldier.prefab:2fgzyRcBxNmZKzBdJpnT0Q>node:model/helloWorld/soldier.prefab:a5uiqiY3JH2IVaNOBBe7fQ",
+      "source": "node:model/helloWorld/soldier.prefab:2fgzyRcBxNmZKzBdJpnT0Q",
+      "target": "node:model/helloWorld/soldier.prefab:a5uiqiY3JH2IVaNOBBe7fQ",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:node:model/helloWorld/soldier.prefab:a5uiqiY3JH2IVaNOBBe7fQ>node:model/helloWorld/soldier.prefab:6dMvPN2t1B66O9Zc3HG8dr",
+      "source": "node:model/helloWorld/soldier.prefab:a5uiqiY3JH2IVaNOBBe7fQ",
+      "target": "node:model/helloWorld/soldier.prefab:6dMvPN2t1B66O9Zc3HG8dr",
+      "kind": "belongsTo",
+      "props": {
+        "hierarchy": true
+      }
+    },
+    {
+      "id": "e:belongsTo:method:scripts/Cat.ts:start>script:scripts/Cat.ts",
+      "source": "method:scripts/Cat.ts:start",
+      "target": "script:scripts/Cat.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/Cat.ts:onKeyDown>script:scripts/Cat.ts",
+      "source": "method:scripts/Cat.ts:onKeyDown",
+      "target": "script:scripts/Cat.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/Cat.ts:onKeyUp>script:scripts/Cat.ts",
+      "source": "method:scripts/Cat.ts:onKeyUp",
+      "target": "script:scripts/Cat.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/Cat.ts:computeMoveDir>script:scripts/Cat.ts",
+      "source": "method:scripts/Cat.ts:computeMoveDir",
+      "target": "script:scripts/Cat.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/Cat.ts:cycleToNextRainbowColor>script:scripts/Cat.ts",
+      "source": "method:scripts/Cat.ts:cycleToNextRainbowColor",
+      "target": "script:scripts/Cat.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/Cat.ts:applyRainbowColor>script:scripts/Cat.ts",
+      "source": "method:scripts/Cat.ts:applyRainbowColor",
+      "target": "script:scripts/Cat.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/GameManager.ts:score>script:scripts/GameManager.ts",
+      "source": "method:scripts/GameManager.ts:score",
+      "target": "script:scripts/GameManager.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/GameManager.ts:start>script:scripts/GameManager.ts",
+      "source": "method:scripts/GameManager.ts:start",
+      "target": "script:scripts/GameManager.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/GameManager.ts:update>script:scripts/GameManager.ts",
+      "source": "method:scripts/GameManager.ts:update",
+      "target": "script:scripts/GameManager.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/GameManager.ts:spawnWave>script:scripts/GameManager.ts",
+      "source": "method:scripts/GameManager.ts:spawnWave",
+      "target": "script:scripts/GameManager.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/GameManager.ts:checkCollisions>script:scripts/GameManager.ts",
+      "source": "method:scripts/GameManager.ts:checkCollisions",
+      "target": "script:scripts/GameManager.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/GameManager.ts:onItemCollected>script:scripts/GameManager.ts",
+      "source": "method:scripts/GameManager.ts:onItemCollected",
+      "target": "script:scripts/GameManager.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/GameManager.ts:loseLife>script:scripts/GameManager.ts",
+      "source": "method:scripts/GameManager.ts:loseLife",
+      "target": "script:scripts/GameManager.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/GameManager.ts:gameOver>script:scripts/GameManager.ts",
+      "source": "method:scripts/GameManager.ts:gameOver",
+      "target": "script:scripts/GameManager.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/GameManager.ts:onRestart>script:scripts/GameManager.ts",
+      "source": "method:scripts/GameManager.ts:onRestart",
+      "target": "script:scripts/GameManager.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/GameManager.ts:updateScoreDisplay>script:scripts/GameManager.ts",
+      "source": "method:scripts/GameManager.ts:updateScoreDisplay",
+      "target": "script:scripts/GameManager.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/GameManager.ts:updateLivesDisplay>script:scripts/GameManager.ts",
+      "source": "method:scripts/GameManager.ts:updateLivesDisplay",
+      "target": "script:scripts/GameManager.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/main.ts:start>script:scripts/main.ts",
+      "source": "method:scripts/main.ts:start",
+      "target": "script:scripts/main.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/main.ts:onClick>script:scripts/main.ts",
+      "source": "method:scripts/main.ts:onClick",
+      "target": "script:scripts/main.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/RainbowItem.ts:start>script:scripts/RainbowItem.ts",
+      "source": "method:scripts/RainbowItem.ts:start",
+      "target": "script:scripts/RainbowItem.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/RainbowItem.ts:update>script:scripts/RainbowItem.ts",
+      "source": "method:scripts/RainbowItem.ts:update",
+      "target": "script:scripts/RainbowItem.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/RainbowItem.ts:expire>script:scripts/RainbowItem.ts",
+      "source": "method:scripts/RainbowItem.ts:expire",
+      "target": "script:scripts/RainbowItem.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/Star.ts:update>script:scripts/Star.ts",
+      "source": "method:scripts/Star.ts:update",
+      "target": "script:scripts/Star.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/Star.ts:onCollect>script:scripts/Star.ts",
+      "source": "method:scripts/Star.ts:onCollect",
+      "target": "script:scripts/Star.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:belongsTo:method:scripts/Star.ts:fadeOut>script:scripts/Star.ts",
+      "source": "method:scripts/Star.ts:fadeOut",
+      "target": "script:scripts/Star.ts",
+      "kind": "belongsTo",
+      "props": {}
+    },
+    {
+      "id": "e:hasComp:node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw>component:scene/main.scene:cc.Sprite:NPT9qN6XHi-fBeIYDm2Mew",
+      "source": "node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw",
+      "target": "component:scene/main.scene:cc.Sprite:NPT9qN6XHi-fBeIYDm2Mew",
+      "kind": "hasComp",
+      "props": {}
+    },
+    {
+      "id": "e:hasComp:node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA>component:scene/main.scene:cc.Sprite:zcORMtBA6y_StKWSTqqyqQ",
+      "source": "node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA",
+      "target": "component:scene/main.scene:cc.Sprite:zcORMtBA6y_StKWSTqqyqQ",
+      "kind": "hasComp",
+      "props": {}
+    },
+    {
+      "id": "e:hasComp:node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ>component:scene/main.scene:cc.Sprite:L65VIQYbapi3yLaMuJEhBg",
+      "source": "node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ",
+      "target": "component:scene/main.scene:cc.Sprite:L65VIQYbapi3yLaMuJEhBg",
+      "kind": "hasComp",
+      "props": {}
+    },
+    {
+      "id": "e:hasComp:node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ>component:scene/main.scene:cc.Sprite:IE5OkZjXWLqY-RhkiK2XeQ",
+      "source": "node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ",
+      "target": "component:scene/main.scene:cc.Sprite:IE5OkZjXWLqY-RhkiK2XeQ",
+      "kind": "hasComp",
+      "props": {}
+    },
+    {
+      "id": "e:hasComp:node:scene/main.scene:8d47jW/iVBeYosM007AaQg>component:scene/main.scene:cc.UITransform:04on92aoVApq9wpmRfXOZf",
+      "source": "node:scene/main.scene:8d47jW/iVBeYosM007AaQg",
+      "target": "component:scene/main.scene:cc.UITransform:04on92aoVApq9wpmRfXOZf",
+      "kind": "hasComp",
+      "props": {}
+    },
+    {
+      "id": "e:hasComp:node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/>component:model/helloWorld/islands.prefab:cc.MeshRenderer:a5Viy6l3VLDpf6gY5yZF+v",
+      "source": "node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/",
+      "target": "component:model/helloWorld/islands.prefab:cc.MeshRenderer:a5Viy6l3VLDpf6gY5yZF+v",
+      "kind": "hasComp",
+      "props": {}
+    },
+    {
+      "id": "e:hasComp:node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4>component:model/helloWorld/soldier.prefab:cc.SkinnedMeshRenderer:78XZsd31xPjIsSP2888FcN",
+      "source": "node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4",
+      "target": "component:model/helloWorld/soldier.prefab:cc.SkinnedMeshRenderer:78XZsd31xPjIsSP2888FcN",
+      "kind": "hasComp",
+      "props": {}
+    },
+    {
+      "id": "e:calls:method:scripts/Cat.ts:start>method:scripts/Cat.ts:applyRainbowColor",
+      "source": "method:scripts/Cat.ts:start",
+      "target": "method:scripts/Cat.ts:applyRainbowColor",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/Cat.ts:onKeyDown>method:scripts/Cat.ts:computeMoveDir",
+      "source": "method:scripts/Cat.ts:onKeyDown",
+      "target": "method:scripts/Cat.ts:computeMoveDir",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/Cat.ts:onKeyUp>method:scripts/Cat.ts:computeMoveDir",
+      "source": "method:scripts/Cat.ts:onKeyUp",
+      "target": "method:scripts/Cat.ts:computeMoveDir",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/Cat.ts:cycleToNextRainbowColor>method:scripts/Cat.ts:applyRainbowColor",
+      "source": "method:scripts/Cat.ts:cycleToNextRainbowColor",
+      "target": "method:scripts/Cat.ts:applyRainbowColor",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/GameManager.ts:start>method:scripts/GameManager.ts:updateScoreDisplay",
+      "source": "method:scripts/GameManager.ts:start",
+      "target": "method:scripts/GameManager.ts:updateScoreDisplay",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/GameManager.ts:start>method:scripts/GameManager.ts:updateLivesDisplay",
+      "source": "method:scripts/GameManager.ts:start",
+      "target": "method:scripts/GameManager.ts:updateLivesDisplay",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/GameManager.ts:update>method:scripts/GameManager.ts:spawnWave",
+      "source": "method:scripts/GameManager.ts:update",
+      "target": "method:scripts/GameManager.ts:spawnWave",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/GameManager.ts:update>method:scripts/GameManager.ts:checkCollisions",
+      "source": "method:scripts/GameManager.ts:update",
+      "target": "method:scripts/GameManager.ts:checkCollisions",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/GameManager.ts:checkCollisions>method:scripts/GameManager.ts:onItemCollected",
+      "source": "method:scripts/GameManager.ts:checkCollisions",
+      "target": "method:scripts/GameManager.ts:onItemCollected",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/GameManager.ts:onItemCollected>method:scripts/GameManager.ts:updateScoreDisplay",
+      "source": "method:scripts/GameManager.ts:onItemCollected",
+      "target": "method:scripts/GameManager.ts:updateScoreDisplay",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/GameManager.ts:loseLife>method:scripts/GameManager.ts:updateLivesDisplay",
+      "source": "method:scripts/GameManager.ts:loseLife",
+      "target": "method:scripts/GameManager.ts:updateLivesDisplay",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/GameManager.ts:loseLife>method:scripts/GameManager.ts:gameOver",
+      "source": "method:scripts/GameManager.ts:loseLife",
+      "target": "method:scripts/GameManager.ts:gameOver",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/RainbowItem.ts:update>method:scripts/RainbowItem.ts:expire",
+      "source": "method:scripts/RainbowItem.ts:update",
+      "target": "method:scripts/RainbowItem.ts:expire",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:calls:method:scripts/Star.ts:update>method:scripts/Star.ts:fadeOut",
+      "source": "method:scripts/Star.ts:update",
+      "target": "method:scripts/Star.ts:fadeOut",
+      "kind": "calls",
+      "props": {
+        "intraFile": true
+      }
+    },
+    {
+      "id": "e:triggers:method:scripts/main.ts:start>method:scripts/main.ts:onClick",
+      "source": "method:scripts/main.ts:start",
+      "target": "method:scripts/main.ts:onClick",
+      "kind": "triggers",
+      "props": {
+        "eventName": "click",
+        "method": "on"
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>stateField:scripts/GameManager.ts:GameManager.itemPrefab#ts-ast%3Astate-field-definition:338",
+      "source": "script:scripts/GameManager.ts",
+      "target": "stateField:scripts/GameManager.ts:GameManager.itemPrefab",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:state-field-definition",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 13,
+            "startColumn": 5,
+            "endLine": 14,
+            "endColumn": 38
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>stateField:scripts/GameManager.ts:GameManager.itemContainer#ts-ast%3Astate-field-definition:398",
+      "source": "script:scripts/GameManager.ts",
+      "target": "stateField:scripts/GameManager.ts:GameManager.itemContainer",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:state-field-definition",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 16,
+            "startColumn": 5,
+            "endLine": 17,
+            "endColumn": 39
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>stateField:scripts/GameManager.ts:GameManager.catNode#ts-ast%3Astate-field-definition:458",
+      "source": "script:scripts/GameManager.ts",
+      "target": "stateField:scripts/GameManager.ts:GameManager.catNode",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:state-field-definition",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 19,
+            "startColumn": 5,
+            "endLine": 20,
+            "endColumn": 33
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>stateField:scripts/GameManager.ts:GameManager.scoreLabel#ts-ast%3Astate-field-definition:512",
+      "source": "script:scripts/GameManager.ts",
+      "target": "stateField:scripts/GameManager.ts:GameManager.scoreLabel",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:state-field-definition",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 22,
+            "startColumn": 5,
+            "endLine": 23,
+            "endColumn": 37
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>stateField:scripts/GameManager.ts:GameManager.livesLabel#ts-ast%3Astate-field-definition:571",
+      "source": "script:scripts/GameManager.ts",
+      "target": "stateField:scripts/GameManager.ts:GameManager.livesLabel",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:state-field-definition",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 25,
+            "startColumn": 5,
+            "endLine": 26,
+            "endColumn": 37
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>stateField:scripts/GameManager.ts:GameManager.gameOverPanel#ts-ast%3Astate-field-definition:630",
+      "source": "script:scripts/GameManager.ts",
+      "target": "stateField:scripts/GameManager.ts:GameManager.gameOverPanel",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:state-field-definition",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 28,
+            "startColumn": 5,
+            "endLine": 29,
+            "endColumn": 39
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>stateField:scripts/GameManager.ts:GameManager.finalScoreLabel#ts-ast%3Astate-field-definition:690",
+      "source": "script:scripts/GameManager.ts",
+      "target": "stateField:scripts/GameManager.ts:GameManager.finalScoreLabel",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:state-field-definition",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 31,
+            "startColumn": 5,
+            "endLine": 32,
+            "endColumn": 42
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>stateField:scripts/GameManager.ts:GameManager._score#ts-ast%3Astate-field-definition:754",
+      "source": "script:scripts/GameManager.ts",
+      "target": "stateField:scripts/GameManager.ts:GameManager._score",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:state-field-definition",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 34,
+            "startColumn": 5,
+            "endLine": 34,
+            "endColumn": 24
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>stateField:scripts/GameManager.ts:GameManager._lives#ts-ast%3Astate-field-definition:779",
+      "source": "script:scripts/GameManager.ts",
+      "target": "stateField:scripts/GameManager.ts:GameManager._lives",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:state-field-definition",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 35,
+            "startColumn": 5,
+            "endLine": 35,
+            "endColumn": 32
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>stateField:scripts/GameManager.ts:GameManager._spawnTimer#ts-ast%3Astate-field-definition:811",
+      "source": "script:scripts/GameManager.ts",
+      "target": "stateField:scripts/GameManager.ts:GameManager._spawnTimer",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:state-field-definition",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 36,
+            "startColumn": 5,
+            "endLine": 36,
+            "endColumn": 29
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>stateField:scripts/GameManager.ts:GameManager._gameOver#ts-ast%3Astate-field-definition:840",
+      "source": "script:scripts/GameManager.ts",
+      "target": "stateField:scripts/GameManager.ts:GameManager._gameOver",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:state-field-definition",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 37,
+            "startColumn": 5,
+            "endLine": 37,
+            "endColumn": 31
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/Cat.ts>event:Input.EventType.KEY_DOWN#ts-ast%3Aevent-listener:677",
+      "source": "script:scripts/Cat.ts",
+      "target": "event:Input.EventType.KEY_DOWN",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:event-listener",
+          "file": "scripts/Cat.ts",
+          "range": {
+            "startLine": 27,
+            "startColumn": 9,
+            "endLine": 27,
+            "endColumn": 65
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/Cat.ts>event:Input.EventType.KEY_UP#ts-ast%3Aevent-listener:743",
+      "source": "script:scripts/Cat.ts",
+      "target": "event:Input.EventType.KEY_UP",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:event-listener",
+          "file": "scripts/Cat.ts",
+          "range": {
+            "startLine": 28,
+            "startColumn": 9,
+            "endLine": 28,
+            "endColumn": 61
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/GameManager.ts>event:Button.EventType.CLICK#ts-ast%3Aevent-listener:1326",
+      "source": "script:scripts/GameManager.ts",
+      "target": "event:Button.EventType.CLICK",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:event-listener",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 54,
+            "startColumn": 17,
+            "endLine": 54,
+            "endColumn": 74
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:defines:script:scripts/main.ts>event:\"click\"#ts-ast%3Aevent-listener:468",
+      "source": "script:scripts/main.ts",
+      "target": "event:\"click\"",
+      "kind": "defines",
+      "props": {
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:event-listener",
+          "file": "scripts/main.ts",
+          "range": {
+            "startLine": 16,
+            "startColumn": 13,
+            "endLine": 16,
+            "endColumn": 48
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:listensEvent:event:Input.EventType.KEY_DOWN>method:scripts/Cat.ts:onKeyDown#ts-ast%3Aevent-listener:677",
+      "source": "event:Input.EventType.KEY_DOWN",
+      "target": "method:scripts/Cat.ts:onKeyDown",
+      "kind": "listensEvent",
+      "props": {
+        "eventExpr": "Input.EventType.KEY_DOWN",
+        "handlerName": "onKeyDown",
+        "callName": "on",
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:event-listener",
+          "file": "scripts/Cat.ts",
+          "range": {
+            "startLine": 27,
+            "startColumn": 9,
+            "endLine": 27,
+            "endColumn": 65
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:listensEvent:event:Input.EventType.KEY_UP>method:scripts/Cat.ts:onKeyUp#ts-ast%3Aevent-listener:743",
+      "source": "event:Input.EventType.KEY_UP",
+      "target": "method:scripts/Cat.ts:onKeyUp",
+      "kind": "listensEvent",
+      "props": {
+        "eventExpr": "Input.EventType.KEY_UP",
+        "handlerName": "onKeyUp",
+        "callName": "on",
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:event-listener",
+          "file": "scripts/Cat.ts",
+          "range": {
+            "startLine": 28,
+            "startColumn": 9,
+            "endLine": 28,
+            "endColumn": 61
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:listensEvent:event:Button.EventType.CLICK>method:scripts/GameManager.ts:onRestart#ts-ast%3Aevent-listener:1326",
+      "source": "event:Button.EventType.CLICK",
+      "target": "method:scripts/GameManager.ts:onRestart",
+      "kind": "listensEvent",
+      "props": {
+        "eventExpr": "Button.EventType.CLICK",
+        "handlerName": "onRestart",
+        "callName": "on",
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:event-listener",
+          "file": "scripts/GameManager.ts",
+          "range": {
+            "startLine": 54,
+            "startColumn": 17,
+            "endLine": 54,
+            "endColumn": 74
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:listensEvent:event:\"click\">method:scripts/main.ts:onClick#ts-ast%3Aevent-listener:468",
+      "source": "event:\"click\"",
+      "target": "method:scripts/main.ts:onClick",
+      "kind": "listensEvent",
+      "props": {
+        "eventExpr": "\"click\"",
+        "handlerName": "onClick",
+        "callName": "on",
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:event-listener",
+          "file": "scripts/main.ts",
+          "range": {
+            "startLine": 16,
+            "startColumn": 13,
+            "endLine": 16,
+            "endColumn": 48
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:listensEvent:event:Button.EventType.CLICK>method:scripts/Star.ts:onCollect#ts-ast%3Aevent-listener:794",
+      "source": "event:Button.EventType.CLICK",
+      "target": "method:scripts/Star.ts:onCollect",
+      "kind": "listensEvent",
+      "props": {
+        "eventExpr": "Button.EventType.CLICK",
+        "handlerName": "onCollect",
+        "callName": "on",
+        "confidence": "confirmed",
+        "evidence": {
+          "extractor": "ts-ast",
+          "evidenceKind": "ts-ast:event-listener",
+          "file": "scripts/Star.ts",
+          "range": {
+            "startLine": 30,
+            "startColumn": 13,
+            "endLine": 30,
+            "endColumn": 70
+          },
+          "confidence": "confirmed"
+        }
+      }
+    },
+    {
+      "id": "e:refs:component:scene/main.scene:cc.Sprite:NPT9qN6XHi-fBeIYDm2Mew>node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw#node",
+      "source": "component:scene/main.scene:cc.Sprite:NPT9qN6XHi-fBeIYDm2Mew",
+      "target": "node:scene/main.scene:8IkN4CeH8nnitPh4taxgQw",
+      "kind": "refs",
+      "props": {
+        "propName": "node",
+        "targetKind": "node",
+        "__id__": "62"
+      }
+    },
+    {
+      "id": "e:refs:component:scene/main.scene:cc.Sprite:zcORMtBA6y_StKWSTqqyqQ>node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA#node",
+      "source": "component:scene/main.scene:cc.Sprite:zcORMtBA6y_StKWSTqqyqQ",
+      "target": "node:scene/main.scene:w1vaWTQA-p_i00oh4BZeVA",
+      "kind": "refs",
+      "props": {
+        "propName": "node",
+        "targetKind": "node",
+        "__id__": "68"
+      }
+    },
+    {
+      "id": "e:refs:component:scene/main.scene:cc.Sprite:L65VIQYbapi3yLaMuJEhBg>node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ#node",
+      "source": "component:scene/main.scene:cc.Sprite:L65VIQYbapi3yLaMuJEhBg",
+      "target": "node:scene/main.scene:Md1A4CmrACYJm9OtJ0K3UQ",
+      "kind": "refs",
+      "props": {
+        "propName": "node",
+        "targetKind": "node",
+        "__id__": "74"
+      }
+    },
+    {
+      "id": "e:refs:component:scene/main.scene:cc.Sprite:IE5OkZjXWLqY-RhkiK2XeQ>node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ#node",
+      "source": "component:scene/main.scene:cc.Sprite:IE5OkZjXWLqY-RhkiK2XeQ",
+      "target": "node:scene/main.scene:n-Wd1PM6vtUfOhaJksCpuQ",
+      "kind": "refs",
+      "props": {
+        "propName": "node",
+        "targetKind": "node",
+        "__id__": "80"
+      }
+    },
+    {
+      "id": "e:refs:component:scene/main.scene:cc.UITransform:04on92aoVApq9wpmRfXOZf>node:scene/main.scene:8d47jW/iVBeYosM007AaQg#node",
+      "source": "component:scene/main.scene:cc.UITransform:04on92aoVApq9wpmRfXOZf",
+      "target": "node:scene/main.scene:8d47jW/iVBeYosM007AaQg",
+      "kind": "refs",
+      "props": {
+        "propName": "node",
+        "targetKind": "node",
+        "__id__": "108"
+      }
+    },
+    {
+      "id": "e:refs:component:model/helloWorld/islands.prefab:cc.MeshRenderer:a5Viy6l3VLDpf6gY5yZF+v>node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/#node",
+      "source": "component:model/helloWorld/islands.prefab:cc.MeshRenderer:a5Viy6l3VLDpf6gY5yZF+v",
+      "target": "node:model/helloWorld/islands.prefab:1evO3wfhhGVomhJPkvbiM/",
+      "kind": "refs",
+      "props": {
+        "propName": "node",
+        "targetKind": "node",
+        "__id__": "13"
+      }
+    },
+    {
+      "id": "e:refs:component:model/helloWorld/islands.prefab:cc.MeshRenderer:a5Viy6l3VLDpf6gY5yZF+v>asset:7bf9df40-4bc9-4e25-8cb0-9a500f949102#_materials",
+      "source": "component:model/helloWorld/islands.prefab:cc.MeshRenderer:a5Viy6l3VLDpf6gY5yZF+v",
+      "target": "asset:7bf9df40-4bc9-4e25-8cb0-9a500f949102",
+      "kind": "refs",
+      "props": {
+        "propName": "_materials",
+        "targetKind": "asset",
+        "__uuid__": "7bf9df40-4bc9-4e25-8cb0-9a500f949102"
+      }
+    },
+    {
+      "id": "e:refs:component:model/helloWorld/islands.prefab:cc.MeshRenderer:e4If/bQrJCsb9D9JopZa2h>asset:7bf9df40-4bc9-4e25-8cb0-9a500f949102#_materials",
+      "source": "component:model/helloWorld/islands.prefab:cc.MeshRenderer:e4If/bQrJCsb9D9JopZa2h",
+      "target": "asset:7bf9df40-4bc9-4e25-8cb0-9a500f949102",
+      "kind": "refs",
+      "props": {
+        "propName": "_materials",
+        "targetKind": "asset",
+        "__uuid__": "7bf9df40-4bc9-4e25-8cb0-9a500f949102"
+      }
+    },
+    {
+      "id": "e:refs:component:model/helloWorld/islands.prefab:cc.MeshRenderer:d7Vkz0NV5Mn4RUce28JVTp>asset:7bf9df40-4bc9-4e25-8cb0-9a500f949102#_materials",
+      "source": "component:model/helloWorld/islands.prefab:cc.MeshRenderer:d7Vkz0NV5Mn4RUce28JVTp",
+      "target": "asset:7bf9df40-4bc9-4e25-8cb0-9a500f949102",
+      "kind": "refs",
+      "props": {
+        "propName": "_materials",
+        "targetKind": "asset",
+        "__uuid__": "7bf9df40-4bc9-4e25-8cb0-9a500f949102"
+      }
+    },
+    {
+      "id": "e:refs:component:model/helloWorld/soldier.prefab:cc.SkinnedMeshRenderer:78XZsd31xPjIsSP2888FcN>node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4#node",
+      "source": "component:model/helloWorld/soldier.prefab:cc.SkinnedMeshRenderer:78XZsd31xPjIsSP2888FcN",
+      "target": "node:model/helloWorld/soldier.prefab:824q3ldSpHoYl9xi6zWeg4",
+      "kind": "refs",
+      "props": {
+        "propName": "node",
+        "targetKind": "node",
+        "__id__": "3"
+      }
+    },
+    {
+      "id": "e:refs:component:model/helloWorld/soldier.prefab:cc.SkinnedMeshRenderer:78XZsd31xPjIsSP2888FcN>node:model/helloWorld/soldier.prefab:6dMvPN2t1B66O9Zc3HG8dr#_skinningRoot",
+      "source": "component:model/helloWorld/soldier.prefab:cc.SkinnedMeshRenderer:78XZsd31xPjIsSP2888FcN",
+      "target": "node:model/helloWorld/soldier.prefab:6dMvPN2t1B66O9Zc3HG8dr",
+      "kind": "refs",
+      "props": {
+        "propName": "_skinningRoot",
+        "targetKind": "node",
+        "__id__": "1"
+      }
+    }
+  ],
+  "nodeCount": 97,
+  "edgeCount": 154,
+  "landingPruned": true,
+  "landingPrunedFrom": {
+    "nodeCount": 295,
+    "edgeCount": 566
+  },
+  "landingPrunePolicy": "core graph plus 3-6 local spokes for bright hubs; no isolated display hubs"
+}

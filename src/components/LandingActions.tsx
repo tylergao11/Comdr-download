@@ -1,0 +1,131 @@
+import { useEffect, useRef, useState } from "react";
+
+const DOWNLOADS = [
+  {
+    label: "Comdr View",
+    desc: "桌面星图客户端，用来观察 Cocos 场景、Prefab、脚本和资产关系。",
+    href: "/download/comdr-view-setup-v1.0.7.exe",
+  },
+  {
+    label: "MCP / CLI",
+    desc: "连接 Codex 与本地工程，把证据、缓存和写入结果同步给模型。",
+    href: "/download/comdr-cli-v1.0.7.zip",
+  },
+] as const;
+
+const CAPABILITIES = [
+  {
+    title: "真实工程证据层",
+    text: "把 Cocos 场景树、Prefab、脚本方法、资源引用和影响链投成星图，让 AI 动手前先看见工程事实。",
+  },
+  {
+    title: "编辑器写入层",
+    text: "comdr-write 把自然语言意图落到节点、组件、属性和资源槽位，再通过 Gateway 写入真实 Cocos 编辑器。",
+  },
+  {
+    title: "上下文缓存层",
+    text: "稳定复用图证据、执行报告和 doc-diff，让聪明模型更便宜，也让弱模型拿到足够上下文后变聪明。",
+  },
+  {
+    title: "Codex 协作层",
+    text: "Codex 负责判断、代码和失败策略；Comdr 负责本地工程证据、写入边界、结果同步和可复核轨迹。",
+  },
+] as const;
+
+interface Props {
+  className?: string;
+}
+
+export default function LandingActions({ className = "" }: Props) {
+  const [panel, setPanel] = useState<"downloads" | "about" | null>(null);
+  const rootRef = useRef<HTMLDivElement | null>(null);
+
+  const togglePanel = (next: "downloads" | "about") => {
+    setPanel((current) => current === next ? null : next);
+  };
+
+  useEffect(() => {
+    if (!panel) return;
+
+    const closeIfOutside = (event: PointerEvent) => {
+      const root = rootRef.current;
+      if (!root || !event.target) return;
+      if (root.contains(event.target as Node)) return;
+      setPanel(null);
+    };
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setPanel(null);
+    };
+
+    document.addEventListener("pointerdown", closeIfOutside, true);
+    document.addEventListener("keydown", closeOnEscape, true);
+    return () => {
+      document.removeEventListener("pointerdown", closeIfOutside, true);
+      document.removeEventListener("keydown", closeOnEscape, true);
+    };
+  }, [panel]);
+
+  return (
+    <div
+      ref={rootRef}
+      className={`landing-actions ${className}`.trim()}
+      onClick={(event) => event.stopPropagation()}
+      onKeyDown={(event) => event.stopPropagation()}
+    >
+      <button
+        className={`landing-actions__btn landing-actions__btn--primary${panel === "downloads" ? " landing-actions__btn--active" : ""}`}
+        onClick={() => togglePanel("downloads")}
+        title="下载 Comdr"
+      >
+        下载
+      </button>
+      <button
+        className={`landing-actions__btn${panel === "about" ? " landing-actions__btn--active" : ""}`}
+        onClick={() => togglePanel("about")}
+        title="了解 Comdr"
+      >
+        介绍
+      </button>
+      {panel && (
+        <div className={`landing-popover landing-popover--${panel}`}>
+          {panel === "downloads" ? (
+            <>
+              <div className="landing-popover__eyebrow">Download</div>
+              <h2>安装 Comdr</h2>
+              <p>先安装 View，再接入 MCP / CLI。Comdr 会把本地 Cocos 工程变成模型可读、可定位、可写入的星图工作台。</p>
+              <div className="landing-popover__downloads">
+                {DOWNLOADS.map((item) => (
+                  <a key={item.href} className="landing-popover__download" href={item.href}>
+                    <span>
+                      <strong>{item.label}</strong>
+                      <em>{item.desc}</em>
+                    </span>
+                    <b>↓</b>
+                  </a>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="landing-popover__eyebrow">Why Comdr</div>
+              <h2>让 AI 真正进入 Cocos 工程</h2>
+              <p>Comdr 不是又一个聊天窗口。它补上模型在真实 Cocos 游戏项目里最缺的三件事：工程证据、编辑器写入和可复用上下文。</p>
+              <div className="landing-popover__capabilities">
+                {CAPABILITIES.map((item, index) => (
+                  <div key={item.title} className="landing-popover__capability">
+                    <span>{String(index + 1).padStart(2, "0")}</span>
+                    <div>
+                      <strong>{item.title}</strong>
+                      <p>{item.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

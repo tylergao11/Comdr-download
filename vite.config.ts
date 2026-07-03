@@ -28,5 +28,21 @@ export default defineConfig({
     target: "es2022",
     outDir: "docs",
     emptyOutDir: true,
+    rollupOptions: {
+      output: {
+        manualChunks(id) {
+          const normalized = id.replace(/\\/g, "/");
+          if (normalized.includes("node_modules/react") || normalized.includes("node_modules/react-dom") || normalized.includes("node_modules/zustand")) {
+            return "vendor-react";
+          }
+          if (normalized.includes("node_modules/pixi.js") || normalized.includes("node_modules/d3-force")) {
+            return "vendor-graph";
+          }
+          if (normalized.includes("node_modules/@tauri-apps/api")) {
+            return "vendor-tauri";
+          }
+        },
+      },
+    },
   },
 });
