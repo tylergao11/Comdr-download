@@ -19,8 +19,8 @@ const CAPABILITIES = [
     text: "稳定复用图证据、执行报告和 doc-diff，让聪明模型更便宜，也让弱模型拿到足够上下文后变聪明。",
   },
   {
-    title: "Codex 协作层",
-    text: "Codex 负责判断、代码和失败策略；Comdr 负责本地工程证据、写入边界、结果同步和可复核轨迹。",
+    title: "LLM协作层",
+    text: "外部任意LLM负责判断、代码和失败策略；Comdr 负责本地工程证据、写入边界、结果同步和可复核轨迹。",
   },
 ] as const;
 
