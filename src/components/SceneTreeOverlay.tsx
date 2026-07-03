@@ -456,6 +456,7 @@ export default function SceneTreeOverlay() {
       setShowTree(false);
       setDetailCollapsed(true);
     } else {
+      setShowTree(true);
       setDetailCollapsed(false);
     }
   }, [selectedNodeId]);
@@ -487,6 +488,7 @@ export default function SceneTreeOverlay() {
         setShowTree(false);
         setDetailCollapsed(true);
       } else {
+        setShowTree(true);
         setDetailCollapsed(false);
       }
     }
@@ -506,8 +508,8 @@ export default function SceneTreeOverlay() {
           onClick={openTreePanel}
           title="展开场景树"
         >
-          <span className="scene-tree-tab__icon">✧</span>
-          <span className="scene-tree-tab__label">{docName}</span>
+          <span className="scene-tree-tab__icon">☷</span>
+          <span className="scene-tree-tab__label">树 · {docName}</span>
           <span className="scene-tree-tab__arrow">▸</span>
         </button>
       )}
@@ -559,8 +561,8 @@ export default function SceneTreeOverlay() {
           onClick={openDetailPanel}
           title="展开详情"
         >
-          <span className="scene-detail-tab__icon" style={{ color: selectedMeta.accent }}>{selectedMeta.icon || NODE_ICON[selectedNode?.kind || ""] || "●"}</span>
-          <span className="scene-detail-tab__label">{selectedNode?.label || "详情"}</span>
+          <span className="scene-detail-tab__icon" style={{ color: selectedMeta.accent }}>◈</span>
+          <span className="scene-detail-tab__label">详情 · {selectedNode?.label || "星体"}</span>
           <span className="scene-detail-tab__arrow">▸</span>
         </button>
       )}

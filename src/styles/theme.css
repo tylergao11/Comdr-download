@@ -3539,12 +3539,19 @@ body {
 
 .scene-tree-tab {
   position: absolute;
-  left: 12px;
-  top: 60px;
+  left: calc(50% - var(--scene-tab-gap, 8px) / 2 - var(--scene-tab-width));
+  top: 78px;
+  --scene-tab-width: min(206px, calc((100vw - 40px) / 2));
+  --scene-tab-gap: 8px;
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 6px;
   padding: 6px 12px;
+  width: var(--scene-tab-width);
+  height: 32px;
+  min-width: 0;
+  box-sizing: border-box;
   border-radius: var(--radius-pill);
   cursor: pointer;
   z-index: 20;
@@ -3559,9 +3566,14 @@ body {
 .scene-tree-tab__icon {
   color: var(--star-silver);
   font-size: var(--fs-sm);
+  flex-shrink: 0;
 }
 
 .scene-tree-tab__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--text-secondary);
   font-size: var(--fs-xs);
   font-family: var(--font-sans);
@@ -3575,12 +3587,20 @@ body {
 
 .scene-detail-tab {
   position: absolute;
-  right: 12px;
-  top: 60px;
+  left: calc(50% + var(--scene-tab-gap, 8px) / 2);
+  right: auto;
+  top: 78px;
+  --scene-tab-width: min(206px, calc((100vw - 40px) / 2));
+  --scene-tab-gap: 8px;
   display: flex;
   align-items: center;
+  justify-content: flex-start;
   gap: 6px;
-  max-width: min(320px, calc(100vw - 32px));
+  width: var(--scene-tab-width);
+  max-width: none;
+  height: 32px;
+  min-width: 0;
+  box-sizing: border-box;
   padding: 6px 12px;
   border-radius: var(--radius-pill);
   cursor: pointer;
@@ -3619,7 +3639,7 @@ body {
 .scene-tree-panel {
   position: absolute;
   left: 12px;
-  top: 60px;
+  top: 118px;
   bottom: 60px;
   width: 220px;
   display: flex;
@@ -3651,7 +3671,7 @@ body {
 .scene-detail-panel {
   position: absolute;
   right: 12px;
-  top: 60px;
+  top: 118px;
   bottom: 60px;
   width: 260px;
   display: flex;
@@ -4630,7 +4650,7 @@ body {
 
 .scene-detail-panel.deep-space-dossier {
   position: absolute;
-  top: 88px;
+  top: 118px;
   right: 18px;
   bottom: auto;
   width: 284px;
@@ -5552,30 +5572,32 @@ body {
   }
 
   .scene-tree-tab {
-    top: 62px;
+    --scene-tab-width: calc((100vw - 86px) / 2);
+    top: 74px;
     left: 64px;
-    right: 14px;
-    width: auto;
+    right: auto;
+    width: var(--scene-tab-width);
     max-width: none;
   }
 
   .scene-tree-tab--with-detail {
-    right: calc(50% + 4px);
+    right: auto;
   }
 
   .scene-detail-tab {
-    top: 62px;
-    left: calc(50% + 4px);
-    right: 14px;
-    width: auto;
+    --scene-tab-width: calc((100vw - 86px) / 2);
+    top: 74px;
+    left: calc(72px + var(--scene-tab-width));
+    right: auto;
+    width: var(--scene-tab-width);
     max-width: none;
   }
 
   .scene-detail-tab--tree-open {
-    left: auto;
-    right: 14px;
-    width: clamp(72px, calc(100vw - 286px), 118px);
-    max-width: 118px;
+    left: calc(72px + var(--scene-tab-width));
+    right: auto;
+    width: var(--scene-tab-width);
+    max-width: none;
   }
 
   .scene-tree-tab__label,
@@ -5586,7 +5608,7 @@ body {
   }
 
   .scene-detail-panel.deep-space-dossier {
-    top: 94px;
+    top: 114px;
     left: auto;
     right: 14px;
     width: min(300px, calc(100vw - 72px));
@@ -5596,6 +5618,15 @@ body {
 
   .scene-detail-panel.deep-space-dossier.scene-detail-panel--wide {
     width: min(358px, calc(100vw - 72px));
+  }
+
+  .scene-tree-panel {
+    top: 114px;
+    left: 64px;
+    bottom: 58px;
+    width: min(300px, calc(100vw - 78px));
+    max-height: min(46vh, 360px);
+    border-radius: 18px;
   }
 
   .deep-space-dossier .sdp-header {

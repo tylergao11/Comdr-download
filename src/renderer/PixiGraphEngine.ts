@@ -36,6 +36,7 @@ const PANORAMA_LABEL_ZOOM_MIN = 1.35;
 const CULLER_REBUILD_INTERVAL = 4;
 const MAX_FOCUS_LABELS = 48;
 const MAX_EXPLORE_LABELS = 30;
+const FOCUS_CLUSTER_ZOOM_SCALE = 1.55;
 const KIND_TIER_MAP: Record<string, number> = { document: 1, script: 2, node: 3, component: 3, asset: 3, method: 4 };
 const NODE_RADIUS_MAP: Record<string, number> = { document: 52, script: 38, node: 28, component: 26, method: 18, asset: 16 };
 
@@ -399,8 +400,8 @@ function panToNodeInternal(nodeId: string, scheduleLayoutPass: boolean, expected
   const sy = selected.renderedY ?? selected.y;
 
   const { safeW, safeH } = computeFocusViewport(cw, ch, { reserveDetail: true });
-  // 居中目标：横 35% 竖 50%，给右侧详情面板留空间
-  const targetScreenX = cw * 0.35;
+  // 居中目标：展开栏已经收窄，选中节点和包围盒中心直接落在屏幕中线。
+  const targetScreenX = cw * 0.5;
   const targetScreenY = ch * 0.5;
 
   // ── 1. 选中节点自身 zoom 下限（节点不能小到看不见）──
@@ -441,13 +442,13 @@ function panToNodeInternal(nodeId: string, scheduleLayoutPass: boolean, expected
   // ── 3. zoom：适配包围盒，受节点 floor/ceil 钳位 ──
   let targetZoom: number;
   if (neighborCount > 0) {
-    const fitZoom = Math.min(safeW / Math.max(bbW, 1), safeH / Math.max(bbH, 1), 3.5) * 0.88;
+    const fitZoom = Math.min(safeW / Math.max(bbW, 1), safeH / Math.max(bbH, 1), 3.5) * FOCUS_CLUSTER_ZOOM_SCALE;
     targetZoom = Math.max(nodeZoomFloor, fitZoom);
   } else {
     targetZoom = Math.max(nodeZoomFloor, Math.min(nodeZoomCeil, (viewportMinor * 0.18) / Math.max(nodeR * 2, 1)));
   }
 
-  // ── 4. 平移：包围盒中心 → 屏幕 (35%, 50%) ──
+  // ── 4. 平移：包围盒中心 → 屏幕 (50%, 50%) ──
   panTargetX = targetScreenX - bbCenterX * targetZoom;
   panTargetY = targetScreenY - bbCenterY * targetZoom;
   zoomTarget = Math.max(0.5, Math.min(ZOOM_MAX, targetZoom));
