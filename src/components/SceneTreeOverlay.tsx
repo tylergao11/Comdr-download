@@ -44,6 +44,12 @@ const NODE_ICON: Record<string, string> = {
   resourcePath: "○", event: "⚡", stateField: "⊡",
 };
 
+const COMPACT_PANEL_QUERY = "(max-width: 640px), (orientation: portrait) and (max-width: 820px)";
+
+function isCompactPanelLayout(): boolean {
+  return typeof window !== "undefined" && window.matchMedia(COMPACT_PANEL_QUERY).matches;
+}
+
 // ═══════════════════════ 工具 ═══════════════════════
 
 const INTERNAL_KEYS = new Set([
@@ -153,6 +159,7 @@ export default function SceneTreeOverlay() {
 
   const [expandedIds, setExpandedIds] = useState<Set<string>>(new Set());
   const [showTree, setShowTree] = useState(false);
+  const [detailCollapsed, setDetailCollapsed] = useState(false);
 
   // ── 索引 ──
   const { nodeById, parentOf, childrenOf, compEdgesOf, refEdgesOf } = useMemo(() => {
@@ -443,6 +450,12 @@ export default function SceneTreeOverlay() {
     }
   }, [showTree]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  useEffect(() => {
+    if (!selectedNodeId) return;
+    setDetailCollapsed(false);
+    if (isCompactPanelLayout()) setShowTree(false);
+  }, [selectedNodeId]);
+
   // ── 折叠 ──
   const toggleExpand = (id: string) => {
     setExpandedIds((prev) => {
@@ -451,6 +464,24 @@ export default function SceneTreeOverlay() {
       else next.add(id);
       return next;
     });
+  };
+
+  const openTreePanel = () => {
+    setShowTree(true);
+    if (isCompactPanelLayout()) setDetailCollapsed(true);
+  };
+
+  const openDetailPanel = () => {
+    setDetailCollapsed(false);
+    if (isCompactPanelLayout()) setShowTree(false);
+  };
+
+  const selectTreeNode = (id: string | null) => {
+    selectNode(id);
+    if (id) {
+      setDetailCollapsed(false);
+      if (isCompactPanelLayout()) setShowTree(false);
+    }
   };
 
   if (!selectedNodeId || !selectedNode) return null;
@@ -463,8 +494,8 @@ export default function SceneTreeOverlay() {
       {/* ═══ 场景树折叠标签 ═══ */}
       {!showTree && (
         <button
-          className="scene-tree-tab glass-surface"
-          onClick={() => setShowTree(true)}
+          className={`scene-tree-tab glass-surface${detailCollapsed ? " scene-tree-tab--with-detail" : ""}`}
+          onClick={openTreePanel}
           title="展开场景树"
         >
           <span className="scene-tree-tab__icon">✧</span>
@@ -476,12 +507,27 @@ export default function SceneTreeOverlay() {
       {/* ═══ 场景树面板 ═══ */}
       {showTree && tree && (
         <div className="scene-tree-panel glass-surface">
-          <div className="sto-header">
+          <div
+            className="sto-header"
+            role="button"
+            tabIndex={0}
+            title="收起场景树"
+            onClick={() => setShowTree(false)}
+            onKeyDown={(event) => {
+              if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                setShowTree(false);
+              }
+            }}
+          >
             <span className="sto-header__icon">✧</span>
             <span className="sto-header__name">{docName}</span>
             <button
               className="sto-header__close"
-              onClick={() => setShowTree(false)}
+              onClick={(event) => {
+                event.stopPropagation();
+                setShowTree(false);
+              }}
             >
               ✕
             </button>
@@ -493,16 +539,41 @@ export default function SceneTreeOverlay() {
               selectedNodeId={selectedNodeId}
               expandedIds={expandedIds}
               onToggle={toggleExpand}
-              onSelect={selectNode}
+              onSelect={selectTreeNode}
             />
           </div>
         </div>
       )}
 
+      {detailCollapsed && (
+        <button
+          className={`scene-detail-tab glass-surface${showTree ? " scene-detail-tab--tree-open" : ""}`}
+          onClick={openDetailPanel}
+          title="展开详情"
+        >
+          <span className="scene-detail-tab__icon" style={{ color: selectedMeta.accent }}>{selectedMeta.icon || NODE_ICON[selectedNode?.kind || ""] || "●"}</span>
+          <span className="scene-detail-tab__label">{selectedNode?.label || "详情"}</span>
+          <span className="scene-detail-tab__arrow">▸</span>
+        </button>
+      )}
+
       {/* ═══ 右侧：信息 ═══ */}
+      {!detailCollapsed && (
       <div className={`scene-detail-panel deep-space-dossier glass-surface${!showTree ? " scene-detail-panel--wide" : ""}`}>
         {/* ── 节点名 + 路径 ── */}
-        <div className="sdp-header">
+        <div
+          className="sdp-header"
+          role="button"
+          tabIndex={0}
+          title="收起详情"
+          onClick={() => setDetailCollapsed(true)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              setDetailCollapsed(true);
+            }
+          }}
+        >
           <span className="sdp-header__icon" style={{ color: selectedMeta.accent }}>{selectedMeta.icon || NODE_ICON[selectedNode?.kind || ""] || "●"}</span>
           <div className="sdp-header__info">
             <span className="sdp-header__label">{selectedNode?.label || "Node"}</span>
@@ -659,6 +730,7 @@ export default function SceneTreeOverlay() {
           )}
         </div>
       </div>
+      )}
     </>
   );
 }

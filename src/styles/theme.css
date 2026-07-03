@@ -3601,6 +3601,47 @@ body {
   margin-left: 2px;
 }
 
+.scene-detail-tab {
+  position: absolute;
+  right: 12px;
+  top: 60px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  max-width: min(320px, calc(100vw - 32px));
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  z-index: 20;
+  animation: popup-in 240ms var(--ease-smooth);
+  transition: border-color var(--duration-instant);
+}
+
+.scene-detail-tab:hover {
+  border-color: var(--border);
+}
+
+.scene-detail-tab__icon {
+  font-size: var(--fs-sm);
+  flex-shrink: 0;
+}
+
+.scene-detail-tab__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--text-secondary);
+  font-size: var(--fs-xs);
+  font-family: var(--font-sans);
+}
+
+.scene-detail-tab__arrow {
+  color: var(--text-muted);
+  font-size: 8px;
+  margin-left: 2px;
+}
+
 /* ── 左面板：场景树 ── */
 
 .scene-tree-panel {
@@ -3660,6 +3701,7 @@ body {
   padding: 10px 12px 8px;
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .sdp-header__icon {
@@ -3760,6 +3802,7 @@ body {
   padding: 10px 14px 8px;
   border-bottom: 1px solid var(--border-subtle);
   flex-shrink: 0;
+  cursor: pointer;
 }
 
 .sto-header__icon {
@@ -5544,7 +5587,27 @@ body {
     max-width: none;
   }
 
-  .scene-tree-tab__label {
+  .scene-tree-tab--with-detail {
+    right: calc(50% + 4px);
+  }
+
+  .scene-detail-tab {
+    top: 62px;
+    left: calc(50% + 4px);
+    right: 14px;
+    width: auto;
+    max-width: none;
+  }
+
+  .scene-detail-tab--tree-open {
+    left: auto;
+    right: 14px;
+    width: clamp(72px, calc(100vw - 286px), 118px);
+    max-width: 118px;
+  }
+
+  .scene-tree-tab__label,
+  .scene-detail-tab__label {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
