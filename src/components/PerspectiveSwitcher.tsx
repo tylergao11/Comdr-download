@@ -27,6 +27,7 @@ export default function PerspectiveSwitcher() {
             onClick={() => setPerspective(p)}
             title={PERSPECTIVE_LABELS[p]}
           >
+            <span className="perspective-btn__signal" aria-hidden="true" />
             <span className="perspective-btn__label">
               {PERSPECTIVE_LABELS[p]}
             </span>

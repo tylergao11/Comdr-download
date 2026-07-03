@@ -649,7 +649,13 @@ export default function SceneTreeOverlay() {
           )}
 
           {deps.scripts.length === 0 && deps.assets.length === 0 && deps.comps.length === 0 && cocoProps.length === 0 && detailBlocks.length === 0 && !scriptInfo && !demoSpritePreview && (
-            <div className="sto-props__row sto-props__row--empty">该星体保留为布局锚点</div>
+            <div className="sto-anchor-empty" aria-label="布局锚点">
+              <span className="sto-anchor-empty__sigil" aria-hidden="true" />
+              <span className="sto-anchor-empty__copy">
+                <b>布局锚点</b>
+                <i>等待关联证据写入</i>
+              </span>
+            </div>
           )}
         </div>
       </div>

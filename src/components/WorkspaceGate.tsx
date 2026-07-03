@@ -92,9 +92,25 @@ export default function WorkspaceGate({ onReady }: Props) {
               style={{ "--workspace-progress": `${Math.round((busy ? progress : 0.16) * 100)}%` } as CSSProperties}
             >
               <div className="workspace-gate__progress-text" aria-live="polite">
-                <span className="workspace-gate__progress-title">
-                  {busy ? LOADING_STEPS[loadingStep].title : "点击任意位置进入"}
-                </span>
+                {busy ? (
+                  <span className="workspace-gate__progress-title">
+                    {LOADING_STEPS[loadingStep].title}
+                  </span>
+                ) : (
+                  <span className="workspace-gate__fingerprint" aria-hidden="true">
+                    <svg viewBox="0 0 72 72" focusable="false">
+                      <path d="M21 37c0-9 6-16 15-16s15 7 15 16" />
+                      <path d="M27 39c0-6 4-11 9-11s9 5 9 11" />
+                      <path d="M33 41c0-3 1-6 3-6s3 3 3 6" />
+                      <path d="M18 31c2-10 9-17 18-17 10 0 18 7 20 17" />
+                      <path d="M16 42c2 4 5 7 9 9" />
+                      <path d="M56 42c-2 5-6 9-11 11" />
+                      <path d="M25 45c3 6 8 9 15 9" />
+                      <path d="M31 47c1 3 3 5 6 6" />
+                    </svg>
+                    <i />
+                  </span>
+                )}
                 {busy && (
                   <span className="workspace-gate__progress-detail">
                     {LOADING_STEPS[loadingStep].detail}

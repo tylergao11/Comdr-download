@@ -1,16 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 
-const DOWNLOADS = [
-  {
-    label: "Comdr View",
-    desc: "桌面星图客户端，用来观察 Cocos 场景、Prefab、脚本和资产关系。",
-    href: "/download/comdr-view-setup-v1.0.7.exe",
-  },
-  {
-    label: "MCP / CLI",
-    desc: "连接 Codex 与本地工程，把证据、缓存和写入结果同步给模型。",
-    href: "/download/comdr-cli-v1.0.7.zip",
-  },
+const INSTALL_COMMANDS = [
+  "npm install -g @tylergao11/comdr",
+  "comdr",
 ] as const;
 
 const CAPABILITIES = [
@@ -38,10 +30,24 @@ interface Props {
 
 export default function LandingActions({ className = "" }: Props) {
   const [panel, setPanel] = useState<"downloads" | "about" | null>(null);
+  const [copied, setCopied] = useState(false);
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   const togglePanel = (next: "downloads" | "about") => {
     setPanel((current) => current === next ? null : next);
+    setCopied(false);
+  };
+
+  const installSnippet = INSTALL_COMMANDS.join("\n");
+
+  const copyInstallSnippet = async () => {
+    try {
+      await navigator.clipboard.writeText(installSnippet);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 1600);
+    } catch {
+      setCopied(false);
+    }
   };
 
   useEffect(() => {
@@ -52,6 +58,8 @@ export default function LandingActions({ className = "" }: Props) {
       if (!root || !event.target) return;
       if (root.contains(event.target as Node)) return;
       setPanel(null);
+      event.preventDefault();
+      event.stopPropagation();
     };
 
     const closeOnEscape = (event: KeyboardEvent) => {
@@ -88,43 +96,58 @@ export default function LandingActions({ className = "" }: Props) {
         介绍
       </button>
       {panel && (
-        <div className={`landing-popover landing-popover--${panel}`}>
-          {panel === "downloads" ? (
-            <>
-              <div className="landing-popover__eyebrow">Download</div>
-              <h2>安装 Comdr</h2>
-              <p>先安装 View，再接入 MCP / CLI。Comdr 会把本地 Cocos 工程变成模型可读、可定位、可写入的星图工作台。</p>
-              <div className="landing-popover__downloads">
-                {DOWNLOADS.map((item) => (
-                  <a key={item.href} className="landing-popover__download" href={item.href}>
-                    <span>
-                      <strong>{item.label}</strong>
-                      <em>{item.desc}</em>
-                    </span>
-                    <b>↓</b>
-                  </a>
-                ))}
-              </div>
-            </>
-          ) : (
-            <>
-              <div className="landing-popover__eyebrow">Why Comdr</div>
-              <h2>让 AI 真正进入 Cocos 工程</h2>
-              <p>Comdr 不是又一个聊天窗口。它补上模型在真实 Cocos 游戏项目里最缺的三件事：工程证据、编辑器写入和可复用上下文。</p>
-              <div className="landing-popover__capabilities">
-                {CAPABILITIES.map((item, index) => (
-                  <div key={item.title} className="landing-popover__capability">
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <div>
-                      <strong>{item.title}</strong>
-                      <p>{item.text}</p>
-                    </div>
+        <>
+          <div
+            className="landing-actions__dismiss-layer"
+            onPointerDown={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+              setPanel(null);
+            }}
+            onClick={(event) => {
+              event.preventDefault();
+              event.stopPropagation();
+            }}
+            aria-hidden="true"
+          />
+          <div className={`landing-popover landing-popover--${panel}`}>
+            {panel === "downloads" ? (
+              <>
+                <div className="landing-popover__eyebrow">Download</div>
+                <h2>安装 Comdr</h2>
+                <p>通过 npm 安装 Comdr CLI / MCP 入口，然后在 Cocos 工程根目录启动本地服务。</p>
+                <div className="landing-popover__terminal" role="group" aria-label="Comdr npm install commands">
+                  <div className="landing-popover__terminal-bar">
+                    <span>npm</span>
+                    <button type="button" onClick={copyInstallSnippet}>{copied ? "已复制" : "复制"}</button>
                   </div>
-                ))}
-              </div>
-            </>
-          )}
-        </div>
+                  <pre>
+                    {INSTALL_COMMANDS.map((command) => (
+                      <code key={command}>{command}</code>
+                    ))}
+                  </pre>
+                </div>
+              </>
+            ) : (
+              <>
+                <div className="landing-popover__eyebrow">Why Comdr</div>
+                <h2>让 AI 真正进入 Cocos 工程</h2>
+                <p>Comdr 补上模型在真实 Cocos 游戏项目里最缺的三件事：工程证据、编辑器写入和可复用上下文。</p>
+                <div className="landing-popover__capabilities">
+                  {CAPABILITIES.map((item, index) => (
+                    <div key={item.title} className="landing-popover__capability">
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <div>
+                        <strong>{item.title}</strong>
+                        <p>{item.text}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </>
       )}
     </div>
   );

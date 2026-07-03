@@ -27,7 +27,7 @@ const MAX_ENTRIES = 100;
 const TAB_LABELS: Record<Tab, string> = { commands: "执行", history: "回声", usage: "星历" };
 const DEMO_PROMPTS: readonly DemoPrompt[] = [
   {
-    text: "把 Cocos 主角受击反馈做完整：扣血、闪白、击退、无敌帧和血条同步。",
+    text: "把 Cocos 主角受击反馈做完整：扣血、击退、无敌帧和血条同步。",
     intent: "角色受击工作流",
     steps: [
       "LLM 拆解任务中 · 受击状态、碰撞来源、动画反馈、血量同步",
@@ -163,10 +163,12 @@ export default function DslStream() {
   const [demoCommands, setDemoCommands] = useState<DslEntry[]>([]);
   const [activeDemoIndex, setActiveDemoIndex] = useState<number | null>(null);
   const [demoRunning, setDemoRunning] = useState(false);
+  const [dismissedDemoPrompts, setDismissedDemoPrompts] = useState<Set<number>>(() => new Set());
   const seenCmd = useRef(new Set<number>());
   const seenHist = useRef(new Set<number>());
   const demoTimers = useRef<number[]>([]);
   const commandListRef = useRef<HTMLDivElement | null>(null);
+  const historyEnabledRef = useRef(false);
 
   const extractText = useCallback((ev: ExecutionEvent): DslEntry | null => {
     if (!ev.command) return null;
@@ -229,6 +231,7 @@ export default function DslStream() {
       // 历史
       if ((ev.kind === "session-start" || ev.kind === "session-done" || ev.kind === "session-error") && !seenHist.current.has(ev.seq)) {
         seenHist.current.add(ev.seq);
+        if (!historyEnabledRef.current) continue;
         const label = ev.kind === "session-start" ? "观测开始" : ev.kind === "session-error" ? "回声断裂" : "观测完成";
         const detail = [
           ev.message || ev.error || "",
@@ -282,7 +285,17 @@ export default function DslStream() {
     setTab("commands");
     setActiveDemoIndex(index);
     setDemoRunning(true);
+    historyEnabledRef.current = true;
     setDemoCommands([]);
+    demoTimers.current.push(window.setTimeout(() => {
+      setDismissedDemoPrompts((prev) => new Set(prev).add(index));
+    }, 220));
+    setHistory([{
+      seq: 8999 + index * 100,
+      text: `观测开始 · ${prompt.intent}`,
+      detail: prompt.text,
+      time: new Date().toISOString(),
+    }]);
     setSessionStatus("running");
     setOperationDesc(prompt.intent);
     setLastUpdateTime(Date.now());
@@ -308,6 +321,12 @@ export default function DslStream() {
       setSessionStatus("completed");
       setOperationDesc("演示执行完成");
       setLastUpdateTime(Date.now());
+      setHistory((prev) => [...prev.slice(-(MAX_ENTRIES - 1)), {
+        seq: baseSeq + prompt.steps.length,
+        text: `观测完成 · ${prompt.intent}`,
+        detail: `完成 ${prompt.steps.length} 个 Cocos 执行步骤。`,
+        time: new Date().toISOString(),
+      }]);
     }, 260 + prompt.steps.length * 430 + 360));
   }, [setLastUpdateTime, setOperationDesc, setSessionStatus]);
 
@@ -348,9 +367,9 @@ export default function DslStream() {
 
   return (
     <>
-      {!selectedNodeId && (
+      {!selectedNodeId && dismissedDemoPrompts.size < DEMO_PROMPTS.length && (
         <div className={`demo-prompts${open ? " demo-prompts--panel-open" : ""}`} aria-label="Comdr prompt demos">
-          {DEMO_PROMPTS.map((prompt, index) => (
+          {DEMO_PROMPTS.map((prompt, index) => dismissedDemoPrompts.has(index) ? null : (
             <button
               key={prompt.text}
               className={`demo-prompt demo-prompt--${index + 1}${activeDemoIndex === index ? " demo-prompt--active" : ""}`}
@@ -397,7 +416,13 @@ export default function DslStream() {
             {tab === "commands" && (
               <div className="dsl-panel__list" ref={commandListRef}>
                 {commandRows.length === 0 ? (
-                  <div className="dsl-panel__empty">无执行</div>
+                  <div className="dsl-panel__empty dsl-panel__empty--signal" aria-label="等待执行">
+                    <span className="dsl-panel__empty-sigil" aria-hidden="true" />
+                    <span className="dsl-panel__empty-copy">
+                      <b>待机</b>
+                      <i>选择一个 Cocos 工作流</i>
+                    </span>
+                  </div>
                 ) : (
                   commandRows.map((c) => {
                     const expanded = c.interactive && expandedCommands.has(c.seq);
@@ -429,7 +454,13 @@ export default function DslStream() {
             {tab === "history" && (
               <div className="dsl-panel__list">
                 {history.length === 0 ? (
-                  <div className="dsl-panel__empty">无记录</div>
+                  <div className="dsl-panel__empty dsl-panel__empty--signal" aria-label="没有回声记录">
+                    <span className="dsl-panel__empty-sigil" aria-hidden="true" />
+                    <span className="dsl-panel__empty-copy">
+                      <b>无回声</b>
+                      <i>执行后生成复核轨迹</i>
+                    </span>
+                  </div>
                 ) : (
                   history.map((h) => (
                     <div

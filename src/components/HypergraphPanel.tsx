@@ -13,6 +13,25 @@ const KIND_ICONS: Record<string, string> = {
   document: "✧", node: "✦", component: "◆", script: "⌁", method: "↯", asset: "◇",
 };
 
+function lastPathSegment(value: string): string {
+  const normalized = value.replace(/\\/g, "/").replace(/\/+$/g, "");
+  const segment = normalized.split("/").filter(Boolean).pop();
+  return segment || value;
+}
+
+function displayNodeName(node: { label: string; path: string }): string {
+  const label = node.label.trim();
+  if (label && !label.includes("/") && !label.includes("\\")) return label;
+  return lastPathSegment(label || node.path);
+}
+
+function displayNodePath(node: { label: string; path: string }): string {
+  const name = displayNodeName(node);
+  const path = node.path.trim();
+  if (!path || path === name) return node.label;
+  return path;
+}
+
 export default function HypergraphPanel() {
   const canvasRef = useRef<HTMLDivElement>(null);
   const initialized = useRef(false);
@@ -212,8 +231,8 @@ export default function HypergraphPanel() {
                   {displayMetaForGraphNode(node).icon || KIND_ICONS[node.kind] || "●"}
                 </span>
                 <div className="hypergraph__search-item-info">
-                  <span className="hypergraph__search-item-label">{highlightText(node.label, query)}</span>
-                  <span className="hypergraph__search-item-path">{highlightText(node.path, query)}</span>
+                  <span className="hypergraph__search-item-label">{highlightText(displayNodeName(node), query)}</span>
+                  <span className="hypergraph__search-item-path">{highlightText(displayNodePath(node), query)}</span>
                 </div>
                 <span className="hypergraph__search-item-kind">{displayKindLabel(node.kind)}</span>
               </div>

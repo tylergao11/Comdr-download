@@ -1,4 +1,6 @@
 import { useEffect, useRef, useState } from "react";
+import { HIDDEN_NODE_KINDS } from "../lib/color";
+import { useGraphStore } from "../stores/graphStore";
 import { useSessionStore, agentStatus } from "../stores/sessionStore";
 import { useTokenStore } from "../stores/tokenStore";
 import { fmt } from "./TokenDashboard";
@@ -13,11 +15,13 @@ export default function StatusBar() {
   const sessionStatus = useSessionStore((s) => s.sessionStatus);
   const hasRecentError = useSessionStore((s) => s.hasRecentError);
   const operationDesc = useSessionStore((s) => s.operationDesc);
-  const lastUpdateTime = useSessionStore((s) => s.lastUpdateTime);
   const promptTokens = useTokenStore((s) => s.promptTokens);
   const completionTokens = useTokenStore((s) => s.completionTokens);
   const cacheHitTokens = useTokenStore((s) => s.cacheHitTokens);
   const cacheMissTokens = useTokenStore((s) => s.cacheMissTokens);
+  const visibleNodeCount = useGraphStore((s) => s.nodes.filter((n) => !HIDDEN_NODE_KINDS.has(n.kind)).length);
+  const totalNodeCount = useGraphStore((s) => s.totalNodeCount);
+  const edgeCount = useGraphStore((s) => s.edges.length);
 
   const status = agentStatus(sessionStatus, hasRecentError);
 
@@ -37,7 +41,6 @@ export default function StatusBar() {
     prevStatus.current = status;
   }, [status]);
 
-  const timeAgo = lastUpdateTime ? formatTimeAgo(lastUpdateTime) : "";
   const dotColor = STATUS_COLORS[status] || STATUS_COLORS.green;
   const dotShadow = pulse
     ? `0 0 14px ${dotColor}`
@@ -54,7 +57,12 @@ export default function StatusBar() {
       />
       {operationDesc && <span className="statusbar__desc">{operationDesc}</span>}
 
-      {timeAgo && <span>{timeAgo}</span>}
+      {visibleNodeCount > 0 && (
+        <span className="statusbar__graph-count">
+          ✦ {visibleNodeCount}/{totalNodeCount || visibleNodeCount} 颗星 · {edgeCount} 条星轨
+        </span>
+      )}
+
       {(promptTokens > 0 || completionTokens > 0) && (
         <span className="statusbar__meta">
           <span title="输入 + 输出 tokens">{fmt(promptTokens + completionTokens)}</span>
@@ -65,11 +73,4 @@ export default function StatusBar() {
       )}
     </div>
   );
-}
-
-function formatTimeAgo(ts: number): string {
-  const diff = Date.now() - ts;
-  if (diff < 60_000) return "刚刚";
-  if (diff < 3600_000) return `${Math.floor(diff / 60_000)} 分钟前`;
-  return `${Math.floor(diff / 3600_000)} 小时前`;
 }
