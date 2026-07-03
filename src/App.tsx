@@ -99,7 +99,7 @@ export default function App() {
       )}
 
       {showLaunchProgress && (
-        <div className="launch-progress" style={{ "--launch-progress": `${Math.round(launchProgress * 100)}%` } as CSSProperties}>
+        <div className="launch-progress" style={{ "--launch-progress": `${(launchProgress * 100).toFixed(2)}%` } as CSSProperties}>
           <div className="launch-progress__mark">✦</div>
           <div className="launch-progress__text">
             <span>{launchLabel}</span>

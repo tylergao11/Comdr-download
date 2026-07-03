@@ -200,6 +200,41 @@ button, input { font: inherit; }
   box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,255,0.05);
 }
 
+:root[data-render-quality="low"] {
+  --glass-blur: 0px;
+  --glass-blur-sm: 0px;
+  --shadow-glow: none;
+}
+
+:root[data-render-quality="low"] *,
+:root[data-render-quality="low"] *::before,
+:root[data-render-quality="low"] *::after {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:root[data-render-quality="low"] .app-atmosphere__arc,
+:root[data-render-quality="low"] .ritual-portal__ring,
+:root[data-render-quality="low"] .ritual-portal__thread,
+:root[data-render-quality="low"] .brand-axis__line,
+:root[data-render-quality="low"] .brand-axis__horizon,
+:root[data-render-quality="low"] .brand-current,
+:root[data-render-quality="low"] .demo-prompt,
+:root[data-render-quality="low"] .dsl-entry--running {
+  animation: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+}
+
 /* ═══════════════════════════════════════════════════════════════════
    App Layout — 深空银白三层背景
    ═══════════════════════════════════════════════════════════════════ */
@@ -345,6 +380,40 @@ button, input { font: inherit; }
 .statusbar__desc {
   color: var(--text-secondary); flex: 1;
   font-family: var(--font-serif); font-weight: var(--fw-light); font-size: var(--fs-body);
+}
+.statusbar__quality {
+  display: inline-flex;
+  align-items: center;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid rgba(200, 215, 235, 0.12);
+  border-radius: var(--radius-sm);
+  background: rgba(200, 215, 235, 0.035);
+  flex-shrink: 0;
+}
+.statusbar__quality-option {
+  height: 100%;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(148, 152, 164, 0.76);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.statusbar__quality-option + .statusbar__quality-option {
+  border-left: 1px solid rgba(200, 215, 235, 0.10);
+}
+.statusbar__quality-option:hover {
+  color: var(--star-bright);
+  background: rgba(200, 215, 235, 0.07);
+}
+.statusbar__quality-option--active {
+  color: rgba(242, 245, 250, 0.92);
+  background: rgba(200, 215, 235, 0.12);
 }
 .statusbar__meta {
   color: var(--text-muted); font-family: var(--font-mono); font-size: 10px;
@@ -1878,6 +1947,28 @@ button, input { font: inherit; }
   white-space: normal;
 }
 
+.workspace-gate__progress-copy {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 42px;
+}
+
+.workspace-gate__progress-copy-item {
+  grid-area: 1 / 1;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  width: 100%;
+  animation: loading-copy-in 520ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.workspace-gate__progress-copy-item--exit {
+  pointer-events: none;
+  animation: loading-copy-out 420ms cubic-bezier(0.55, 0, 1, 0.45) both;
+}
+
 .workspace-gate__progress-title {
   color: rgba(242, 245, 250, 0.90);
   font-size: 15px;
@@ -2027,6 +2118,32 @@ button, input { font: inherit; }
   100% { transform: translateX(380%); opacity: 0; }
 }
 
+@keyframes loading-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+    filter: blur(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes loading-copy-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-5px);
+    filter: blur(5px);
+  }
+}
+
 .workspace-gate__progress-detail {
   color: rgba(174, 184, 202, 0.58);
   font-size: 11px;
@@ -2062,7 +2179,21 @@ button, input { font: inherit; }
   min-width: 34px;
   background: linear-gradient(90deg, rgba(160, 172, 196, 0.34), rgba(242, 245, 250, 0.92), rgba(143, 211, 199, 0.42));
   box-shadow: 0 0 18px rgba(228, 232, 240, 0.24);
-  transition: width 520ms var(--ease-smooth);
+  transition: width 960ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: width;
+}
+
+.workspace-gate__progress-track span {
+  width: 100%;
+  min-width: 0;
+  transform: scaleX(0.16);
+  transform-origin: left center;
+  transition: none;
+  will-change: transform;
+}
+
+.workspace-gate__progress--busy .workspace-gate__progress-track span {
+  animation: workspace-progress-fill 3500ms linear forwards;
 }
 
 .workspace-gate--preparing .workspace-gate__progress-track::after,
@@ -2073,6 +2204,14 @@ button, input { font: inherit; }
   background: linear-gradient(90deg, transparent, rgba(255,255,255,0.46), transparent);
   transform: translateX(-100%);
   animation: signal-flow 1800ms var(--ease-star) infinite;
+}
+
+@keyframes workspace-progress-fill {
+  0% { transform: scaleX(0.1); }
+  24% { transform: scaleX(0.27); }
+  52% { transform: scaleX(0.55); }
+  78% { transform: scaleX(0.82); }
+  100% { transform: scaleX(1); }
 }
 
 .launch-progress {

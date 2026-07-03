@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { HIDDEN_NODE_KINDS } from "../lib/color";
+import { getRenderQuality, setRenderQualityOverride, type RenderQuality } from "../lib/render-quality";
 import { useGraphStore } from "../stores/graphStore";
 import { useSessionStore, agentStatus } from "../stores/sessionStore";
 import { useTokenStore } from "../stores/tokenStore";
@@ -14,7 +15,6 @@ const STATUS_COLORS: Record<string, string> = {
 export default function StatusBar() {
   const sessionStatus = useSessionStore((s) => s.sessionStatus);
   const hasRecentError = useSessionStore((s) => s.hasRecentError);
-  const operationDesc = useSessionStore((s) => s.operationDesc);
   const promptTokens = useTokenStore((s) => s.promptTokens);
   const completionTokens = useTokenStore((s) => s.completionTokens);
   const cacheHitTokens = useTokenStore((s) => s.cacheHitTokens);
@@ -28,6 +28,7 @@ export default function StatusBar() {
   const prevStatus = useRef(status);
   const mounted = useRef(false);
   const [pulse, setPulse] = useState(false);
+  const [renderQuality, setRenderQuality] = useState<RenderQuality>(() => getRenderQuality());
 
   // ── Agent status pulse ──
   useEffect(() => {
@@ -46,6 +47,13 @@ export default function StatusBar() {
     ? `0 0 14px ${dotColor}`
     : `0 0 6px ${dotColor}`;
 
+  const switchRenderQuality = (quality: RenderQuality) => {
+    if (quality === renderQuality) return;
+    setRenderQuality(quality);
+    setRenderQualityOverride(quality);
+    window.setTimeout(() => window.location.reload(), 80);
+  };
+
   return (
     <div className="statusbar">
       <span
@@ -55,7 +63,24 @@ export default function StatusBar() {
           boxShadow: dotShadow,
         }}
       />
-      {operationDesc && <span className="statusbar__desc">{operationDesc}</span>}
+      <span className="statusbar__quality" role="group" aria-label="渲染质量">
+        <button
+          type="button"
+          className={`statusbar__quality-option${renderQuality === "standard" ? " statusbar__quality-option--active" : ""}`}
+          onClick={() => switchRenderQuality("standard")}
+          title="增强效果"
+        >
+          增强
+        </button>
+        <button
+          type="button"
+          className={`statusbar__quality-option${renderQuality === "low" ? " statusbar__quality-option--active" : ""}`}
+          onClick={() => switchRenderQuality("low")}
+          title="标准性能"
+        >
+          标准
+        </button>
+      </span>
 
       {visibleNodeCount > 0 && (
         <span className="statusbar__graph-count">

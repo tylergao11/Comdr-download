@@ -8,6 +8,7 @@ import {
   shouldRenderEdgeGlow, shouldRenderEdgeFlow, shouldRenderEdgeArrow,
   type DisplayMode,
 } from "../lib/color";
+import type { RenderQuality } from "../lib/render-quality";
 
 export interface EdgeUpdateData {
   id: string;
@@ -39,9 +40,11 @@ export class EdgeLayer {
     zoom: number,
     animTime: number,
     displayMode: DisplayMode,
+    renderQuality: RenderQuality = "standard",
   ): void {
     const g = this.gfx;
     g.clear();
+    const lowQuality = renderQuality === "low";
 
     for (const e of edges) {
       const dx = e.tx - e.sx, dy = e.ty - e.sy;
@@ -50,7 +53,8 @@ export class EdgeLayer {
       const ux = dx / len, uy = dy / len;
 
       // Bend
-      const bend = this.getBend(e.id, len, zoom);
+      const useCurve = !lowQuality || e.isSelected || e.isEmphasis;
+      const bend = useCurve ? this.getBend(e.id, len, zoom) : 0;
       const cx = (e.sx + e.tx) * 0.5 + (-uy) * bend;
       const cy = (e.sy + e.ty) * 0.5 + ux * bend;
 
@@ -59,7 +63,7 @@ export class EdgeLayer {
       const width = e.isSelected ? baseWidth + 0.65 : baseWidth;
 
       // Glow pass (focus mode only)
-      if ((e.isEmphasis) && shouldRenderEdgeGlow(displayMode)) {
+      if (!lowQuality && (e.isEmphasis) && shouldRenderEdgeGlow(displayMode)) {
         const pulse = 0.78 + Math.sin(animTime * 1.8 + e.phase) * 0.22;
         g.moveTo(e.sx, e.sy);
         g.quadraticCurveTo(cx, cy, e.tx, e.ty);
@@ -72,7 +76,8 @@ export class EdgeLayer {
 
       // Main rail
       g.moveTo(e.sx, e.sy);
-      g.quadraticCurveTo(cx, cy, e.tx, e.ty);
+      if (useCurve) g.quadraticCurveTo(cx, cy, e.tx, e.ty);
+      else g.lineTo(e.tx, e.ty);
       g.stroke({
         color: hexToNumber(color),
         alpha: e.alpha * 0.78,
@@ -82,7 +87,8 @@ export class EdgeLayer {
       // Highlight for selected/hovered
       if (e.isEmphasis) {
         g.moveTo(e.sx, e.sy);
-        g.quadraticCurveTo(cx, cy, e.tx, e.ty);
+        if (useCurve) g.quadraticCurveTo(cx, cy, e.tx, e.ty);
+        else g.lineTo(e.tx, e.ty);
         g.stroke({
           color: hexToNumber(color),
           alpha: Math.min(e.alpha * 1.2, 1),
@@ -91,7 +97,7 @@ export class EdgeLayer {
       }
 
       // Flow particles (simplified — Round 2 GPU upgrade)
-      if (e.alpha > 0.035 && e.isEmphasis && shouldRenderEdgeFlow(displayMode)) {
+      if (!lowQuality && e.alpha > 0.035 && e.isEmphasis && shouldRenderEdgeFlow(displayMode)) {
         const particleCount = e.isSelected ? 4 : 2;
         for (let pi = 0; pi < particleCount; pi++) {
           const t = (animTime * 0.45 + e.phase + pi / particleCount) % 1;
@@ -103,7 +109,10 @@ export class EdgeLayer {
       }
 
       // Arrow
-      if ((e.isEmphasis || zoom > 0.45) && shouldRenderEdgeArrow(displayMode)) {
+      const shouldDrawArrow = lowQuality
+        ? e.isSelected
+        : e.isEmphasis || zoom > 0.45;
+      if (shouldDrawArrow && shouldRenderEdgeArrow(displayMode)) {
         const tgtR = 10; // approximate
         const endT = Math.max(0, 1 - (tgtR + 3) / len);
         const endP = pointOnQuad(e.sx, e.sy, cx, cy, e.tx, e.ty, endT);

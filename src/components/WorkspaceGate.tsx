@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { getBridge } from "../bridge";
 import { HELLOWORLD_PROJECT_PATH } from "../services/helloworld-hypergraph";
 import LandingActions from "./LandingActions";
@@ -32,9 +32,57 @@ const LOADING_STEPS = [
   { title: "同步可写上下文", detail: "准备 comdr-write、执行报告和 Codex 复核轨迹" },
 ] as const;
 
+const COPY_FADE_MS = 720;
+const LOADING_TIMING_MS = {
+  resolve: 1150,
+  cache: 2300,
+  ready: 3500,
+};
+
+function LoadingCopy({ step }: { step: number }) {
+  const nextIdRef = useRef(0);
+  const [items, setItems] = useState([{ id: 0, step, exiting: false }]);
+
+  useEffect(() => {
+    setItems((prev) => {
+      const active = prev.find((item) => !item.exiting);
+      if (active?.step === step) return prev;
+      const nextId = nextIdRef.current + 1;
+      nextIdRef.current = nextId;
+      return [
+        ...prev.map((item) => ({ ...item, exiting: true })),
+        { id: nextId, step, exiting: false },
+      ];
+    });
+
+    const timer = window.setTimeout(() => {
+      setItems((prev) => prev.filter((item) => !item.exiting));
+    }, COPY_FADE_MS);
+    return () => window.clearTimeout(timer);
+  }, [step]);
+
+  return (
+    <div className="workspace-gate__progress-copy">
+      {items.map((item) => (
+        <div
+          key={item.id}
+          className={`workspace-gate__progress-copy-item${item.exiting ? " workspace-gate__progress-copy-item--exit" : ""}`}
+          aria-hidden={item.exiting}
+        >
+          <span className="workspace-gate__progress-title">
+            {LOADING_STEPS[item.step].title}
+          </span>
+          <span className="workspace-gate__progress-detail">
+            {LOADING_STEPS[item.step].detail}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function WorkspaceGate({ onReady }: Props) {
   const [busy, setBusy] = useState(false);
-  const [progress, setProgress] = useState(0.16);
   const [loadingStep, setLoadingStep] = useState(0);
   const timersRef = useRef<number[]>([]);
 
@@ -50,15 +98,12 @@ export default function WorkspaceGate({ onReady }: Props) {
     if (busy) return;
     setBusy(true);
     setLoadingStep(0);
-    setProgress(0.12);
 
     timersRef.current.forEach(window.clearTimeout);
     timersRef.current = [
-      window.setTimeout(() => setProgress(0.34), 260),
-      window.setTimeout(() => { setLoadingStep(1); setProgress(0.58); }, 680),
-      window.setTimeout(() => { setLoadingStep(2); setProgress(0.82); }, 1280),
-      window.setTimeout(() => setProgress(1), 1800),
-      window.setTimeout(() => onReady(HELLOWORLD_PROJECT_PATH), 2050),
+      window.setTimeout(() => setLoadingStep(1), LOADING_TIMING_MS.resolve),
+      window.setTimeout(() => setLoadingStep(2), LOADING_TIMING_MS.cache),
+      window.setTimeout(() => onReady(HELLOWORLD_PROJECT_PATH), LOADING_TIMING_MS.ready),
     ];
   }, [busy, onReady]);
 
@@ -89,13 +134,10 @@ export default function WorkspaceGate({ onReady }: Props) {
           <div className="workspace-gate__input-row">
             <div
               className={`workspace-gate__progress${busy ? " workspace-gate__progress--busy" : ""}`}
-              style={{ "--workspace-progress": `${Math.round((busy ? progress : 0.16) * 100)}%` } as CSSProperties}
             >
               <div className="workspace-gate__progress-text" aria-live="polite">
                 {busy ? (
-                  <span className="workspace-gate__progress-title">
-                    {LOADING_STEPS[loadingStep].title}
-                  </span>
+                  <LoadingCopy step={loadingStep} />
                 ) : (
                   <span className="workspace-gate__fingerprint" aria-hidden="true">
                     <svg viewBox="0 0 72 72" focusable="false">
@@ -109,11 +151,6 @@ export default function WorkspaceGate({ onReady }: Props) {
                       <path d="M31 47c1 3 3 5 6 6" />
                     </svg>
                     <i />
-                  </span>
-                )}
-                {busy && (
-                  <span className="workspace-gate__progress-detail">
-                    {LOADING_STEPS[loadingStep].detail}
                   </span>
                 )}
               </div>
