@@ -1,6 +1,6 @@
 export type RenderQuality = "standard" | "low";
 
-const STORAGE_KEY = "comdr.renderQuality";
+const SESSION_KEY = "comdr.renderQuality";
 
 type NavigatorWithHints = Navigator & {
   deviceMemory?: number;
@@ -16,22 +16,21 @@ function isRenderQuality(value: string | null): value is RenderQuality {
   return value === "standard" || value === "low";
 }
 
+function removeLegacyQualityParam(): void {
+  const url = new URL(window.location.href);
+  if (!url.searchParams.has("quality")) return;
+  url.searchParams.delete("quality");
+  window.history.replaceState(null, "", url);
+}
+
 export function getRenderQuality(): RenderQuality {
   if (cachedQuality) return cachedQuality;
   if (typeof window === "undefined") return "standard";
 
-  const params = new URLSearchParams(window.location.search);
-  const forcedQuality = params.get("quality");
-  if (forcedQuality === "low" || forcedQuality === "lite") {
-    cachedQuality = "low";
-    return cachedQuality;
-  }
-  if (forcedQuality === "standard" || forcedQuality === "high") {
-    cachedQuality = "standard";
-    return cachedQuality;
-  }
+  removeLegacyQualityParam();
+  window.localStorage?.removeItem(SESSION_KEY);
 
-  const storedQuality = window.localStorage?.getItem(STORAGE_KEY) ?? null;
+  const storedQuality = window.sessionStorage?.getItem(SESSION_KEY) ?? null;
   if (isRenderQuality(storedQuality)) {
     cachedQuality = storedQuality;
     return cachedQuality;
@@ -40,15 +39,13 @@ export function getRenderQuality(): RenderQuality {
   const nav = navigator as NavigatorWithHints;
   const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
   const memory = nav.deviceMemory ?? 0;
-  const cores = nav.hardwareConcurrency ?? 0;
   const connection = nav.connection;
   const slowConnection = connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "");
 
   if (
     reducedMotion ||
     slowConnection ||
-    (memory > 0 && memory <= 4) ||
-    (cores > 0 && cores <= 4)
+    (memory > 0 && memory <= 2)
   ) {
     cachedQuality = "low";
     return cachedQuality;
@@ -64,10 +61,8 @@ export function isLowRenderQuality(): boolean {
 
 export function setRenderQualityOverride(quality: RenderQuality): void {
   cachedQuality = quality;
-  window.localStorage?.setItem(STORAGE_KEY, quality);
+  window.localStorage?.removeItem(SESSION_KEY);
+  window.sessionStorage?.setItem(SESSION_KEY, quality);
   document.documentElement.dataset.renderQuality = quality;
-
-  const url = new URL(window.location.href);
-  url.searchParams.set("quality", quality === "low" ? "low" : "standard");
-  window.history.replaceState(null, "", url);
+  removeLegacyQualityParam();
 }
