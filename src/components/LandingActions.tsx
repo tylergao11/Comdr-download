@@ -1,13 +1,27 @@
 import { useEffect, useRef, useState } from "react";
 import PanelCloseButton from "./PanelCloseButton";
 
-const INSTALL_COMMANDS = [
-  "npm install -g @tylergao11/comdr",
+// ── 从构建时注入的下载清单读取 ──
+const downloads: ComdrDownloadFile[] =
+  typeof __COMDR_DOWNLOADS__ !== "undefined" ? __COMDR_DOWNLOADS__ : [];
+
+const viewDownload = downloads.find((d) => d.kind === "view");
+const bridgeDownload = downloads.find((d) => d.kind === "bridge");
+// CLI 走 npm，离线 zip 仅作为补充
+
+const VIEW_SETUP_URL = viewDownload?.url ?? "";
+const VIEW_VERSION = viewDownload?.version ?? "";
+
+const CLI_NPM_PACKAGE = "@tylergao11/comdr";
+
+const CLI_INSTALL_COMMANDS = [
+  `npm install -g ${CLI_NPM_PACKAGE}`,
   "cd <Cocos项目根目录>",
   "comdr install --project .",
 ] as const;
 
 const DOWNLOAD_NOTES = [
+  "View 桌面应用为全局安装，双击启动后选择 Cocos 项目工作区即可。",
   "安装命令会写入 .mcp.json，并把 Bridge 安装到当前 Cocos 项目的 extensions/comdr-cocos-bridge。",
   "comdr server 是 MCP stdio 入口，由 Codex、Claude Desktop 等 MCP 客户端启动；不要在终端里手动运行。",
   "如果客户端已经打开，安装后重启或重新加载客户端，才能看到 comdr-write / comdr-graph。",
@@ -32,6 +46,12 @@ const CAPABILITIES = [
   },
 ] as const;
 
+function formatSize(bytes: number): string {
+  if (bytes >= 1_048_576) return `${(bytes / 1_048_576).toFixed(1)} MB`;
+  if (bytes >= 1_024) return `${Math.round(bytes / 1_024)} KB`;
+  return `${bytes} B`;
+}
+
 interface Props {
   className?: string;
 }
@@ -42,11 +62,11 @@ export default function LandingActions({ className = "" }: Props) {
   const rootRef = useRef<HTMLDivElement | null>(null);
 
   const togglePanel = (next: "downloads" | "about") => {
-    setPanel((current) => current === next ? null : next);
+    setPanel((current) => (current === next ? null : next));
     setCopied(false);
   };
 
-  const installSnippet = INSTALL_COMMANDS.join("\n");
+  const installSnippet = CLI_INSTALL_COMMANDS.join("\n");
 
   const copyInstallSnippet = async () => {
     try {
@@ -90,14 +110,18 @@ export default function LandingActions({ className = "" }: Props) {
       onKeyDown={(event) => event.stopPropagation()}
     >
       <button
-        className={`landing-actions__btn landing-actions__btn--primary${panel === "downloads" ? " landing-actions__btn--active" : ""}`}
+        className={`landing-actions__btn landing-actions__btn--primary${
+          panel === "downloads" ? " landing-actions__btn--active" : ""
+        }`}
         onClick={() => togglePanel("downloads")}
         title="下载 Comdr"
       >
         下载
       </button>
       <button
-        className={`landing-actions__btn${panel === "about" ? " landing-actions__btn--active" : ""}`}
+        className={`landing-actions__btn${
+          panel === "about" ? " landing-actions__btn--active" : ""
+        }`}
         onClick={() => togglePanel("about")}
         title="了解 Comdr"
       >
@@ -124,18 +148,64 @@ export default function LandingActions({ className = "" }: Props) {
               <>
                 <div className="landing-popover__eyebrow">Download</div>
                 <h2>安装 Comdr</h2>
-                <p>先全局安装 CLI，然后在 Cocos 项目根目录执行安装命令；MCP 客户端会按配置自动启动 Comdr。</p>
-                <div className="landing-popover__terminal" role="group" aria-label="Comdr npm install commands">
-                  <div className="landing-popover__terminal-bar">
-                    <span>npm</span>
-                    <button type="button" onClick={copyInstallSnippet}>{copied ? "已复制" : "复制"}</button>
-                  </div>
-                  <pre>
-                    {INSTALL_COMMANDS.map((command) => (
-                      <code key={command}>{command}</code>
-                    ))}
-                  </pre>
+
+                {/* ── View 桌面应用（主要） ── */}
+                <div className="landing-popover__section">
+                  <h3>
+                    Comdr View
+                    {VIEW_VERSION && (
+                      <span className="landing-popover__version">v{VIEW_VERSION}</span>
+                    )}
+                  </h3>
+                  <p>
+                    全局安装的桌面应用。双击启动，选择 Cocos 项目工作区后即可浏览星图、执行写入。
+                  </p>
+                  {viewDownload ? (
+                    <a
+                      className="landing-popover__dl-btn"
+                      href={VIEW_SETUP_URL}
+                      download={viewDownload.file}
+                    >
+                      下载 Comdr View 安装包
+                      <span className="landing-popover__dl-size">
+                        {formatSize(viewDownload.size)}
+                      </span>
+                    </a>
+                  ) : (
+                    <p className="landing-popover__note-muted">
+                      安装包暂未就绪，请稍后刷新页面。
+                    </p>
+                  )}
                 </div>
+
+                <hr className="landing-popover__divider" />
+
+                {/* ── MCP 集成（补充） ── */}
+                <div className="landing-popover__section">
+                  <h3>MCP 集成</h3>
+                  <p>
+                    供 Codex、Claude Desktop 等 MCP 客户端使用。先全局安装 CLI，然后在 Cocos
+                    项目根目录执行安装命令，MCP 客户端会按配置自动启动 Comdr。
+                  </p>
+                  <div
+                    className="landing-popover__terminal"
+                    role="group"
+                    aria-label="Comdr npm install commands"
+                  >
+                    <div className="landing-popover__terminal-bar">
+                      <span>npm</span>
+                      <button type="button" onClick={copyInstallSnippet}>
+                        {copied ? "已复制" : "复制"}
+                      </button>
+                    </div>
+                    <pre>
+                      {CLI_INSTALL_COMMANDS.map((command) => (
+                        <code key={command}>{command}</code>
+                      ))}
+                    </pre>
+                  </div>
+                </div>
+
                 <div className="landing-popover__notes">
                   {DOWNLOAD_NOTES.map((note) => (
                     <p key={note}>{note}</p>
@@ -146,7 +216,10 @@ export default function LandingActions({ className = "" }: Props) {
               <>
                 <div className="landing-popover__eyebrow">Why Comdr</div>
                 <h2>让 AI 真正进入 Cocos 工程</h2>
-                <p>Comdr 补上模型在真实 Cocos 游戏项目里最缺的三件事：工程证据、编辑器写入和可复用上下文。</p>
+                <p>
+                  Comdr 补上模型在真实 Cocos
+                  游戏项目里最缺的三件事：工程证据、编辑器写入和可复用上下文。
+                </p>
                 <div className="landing-popover__capabilities">
                   {CAPABILITIES.map((item, index) => (
                     <div key={item.title} className="landing-popover__capability">

@@ -5485,6 +5485,77 @@ body {
   to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
+/* ── Download panel sections ── */
+.landing-popover__section {
+  margin-top: 12px;
+}
+
+.landing-popover__section h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: rgba(242, 245, 250, 0.88);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.landing-popover__version {
+  color: rgba(200, 215, 235, 0.44);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.landing-popover__section p {
+  margin-top: 6px;
+  color: rgba(174, 184, 202, 0.70);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.landing-popover__dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  padding: 10px 18px;
+  border: 1px solid rgba(228, 232, 240, 0.18);
+  border-radius: 999px;
+  background: linear-gradient(135deg, rgba(228,232,240,0.072), rgba(228,232,240,0.024));
+  color: rgba(242, 245, 250, 0.88);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color 160ms ease, background 160ms ease;
+}
+
+.landing-popover__dl-btn:hover {
+  border-color: rgba(228, 232, 240, 0.32);
+  background: linear-gradient(135deg, rgba(228,232,240,0.10), rgba(228,232,240,0.04));
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.landing-popover__dl-size {
+  color: rgba(200, 215, 235, 0.42);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 400;
+}
+
+.landing-popover__divider {
+  margin: 14px 0;
+  border: none;
+  border-top: 1px solid rgba(228, 232, 240, 0.08);
+}
+
+.landing-popover__note-muted {
+  color: rgba(174, 184, 202, 0.50);
+  font-size: 12px;
+  font-style: italic;
+}
+
+
 .demo-prompts {
   position: absolute;
   left: 50%;

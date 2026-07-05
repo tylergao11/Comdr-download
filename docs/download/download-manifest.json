@@ -1,0 +1,26 @@
+{
+  "files": [
+    {
+      "kind": "bridge",
+      "file": "comdr-bridge-v1.1.5.zip",
+      "version": "1.1.5",
+      "size": 99823,
+      "url": "download/comdr-bridge-v1.1.5.zip"
+    },
+    {
+      "kind": "cli",
+      "file": "comdr-cli-v1.1.5.zip",
+      "version": "1.1.5",
+      "size": 305662,
+      "url": "download/comdr-cli-v1.1.5.zip"
+    },
+    {
+      "kind": "view",
+      "file": "comdr-view-setup-v1.1.5.exe",
+      "version": "1.1.5",
+      "size": 5313006,
+      "url": "download/comdr-view-setup-v1.1.5.exe"
+    }
+  ],
+  "generatedAt": 1783270284576
+}
