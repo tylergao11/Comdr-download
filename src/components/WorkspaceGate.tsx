@@ -33,11 +33,7 @@ const LOADING_STEPS = [
 ] as const;
 
 const COPY_FADE_MS = 720;
-const LOADING_TIMING_MS = {
-  resolve: 1150,
-  cache: 2300,
-  ready: 3500,
-};
+const LOADING_TIMING_MS = { resolve: 1150, cache: 2300, ready: 3500 };
 
 function LoadingCopy({ step }: { step: number }) {
   const nextIdRef = useRef(0);
@@ -54,7 +50,6 @@ function LoadingCopy({ step }: { step: number }) {
         { id: nextId, step, exiting: false },
       ];
     });
-
     const timer = window.setTimeout(() => {
       setItems((prev) => prev.filter((item) => !item.exiting));
     }, COPY_FADE_MS);
@@ -69,12 +64,8 @@ function LoadingCopy({ step }: { step: number }) {
           className={`workspace-gate__progress-copy-item${item.exiting ? " workspace-gate__progress-copy-item--exit" : ""}`}
           aria-hidden={item.exiting}
         >
-          <span className="workspace-gate__progress-title">
-            {LOADING_STEPS[item.step].title}
-          </span>
-          <span className="workspace-gate__progress-detail">
-            {LOADING_STEPS[item.step].detail}
-          </span>
+          <span className="workspace-gate__progress-title">{LOADING_STEPS[item.step].title}</span>
+          <span className="workspace-gate__progress-detail">{LOADING_STEPS[item.step].detail}</span>
         </div>
       ))}
     </div>
@@ -94,11 +85,11 @@ export default function WorkspaceGate({ onReady }: Props) {
     };
   }, []);
 
-  const enterDemo = useCallback(() => {
+  const enterDemo = useCallback((e?: React.MouseEvent | React.KeyboardEvent) => {
+    e?.stopPropagation();
     if (busy) return;
     setBusy(true);
     setLoadingStep(0);
-
     timersRef.current.forEach(window.clearTimeout);
     timersRef.current = [
       window.setTimeout(() => setLoadingStep(1), LOADING_TIMING_MS.resolve),
@@ -132,9 +123,7 @@ export default function WorkspaceGate({ onReady }: Props) {
 
         <div className="workspace-gate__form workspace-gate__brand-form" aria-hidden="true">
           <div className="workspace-gate__input-row">
-            <div
-              className={`workspace-gate__progress${busy ? " workspace-gate__progress--busy" : ""}`}
-            >
+            <div className={`workspace-gate__progress${busy ? " workspace-gate__progress--busy" : ""}`}>
               <div className="workspace-gate__progress-text" aria-live="polite">
                 {busy ? (
                   <LoadingCopy step={loadingStep} />

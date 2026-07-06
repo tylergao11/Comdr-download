@@ -21,7 +21,9 @@ interface DemoUsage {
   cacheHit: number;
   cacheMiss: number;
 }
-interface DemoPrompt { text: string; intent: string; steps: readonly string[]; usage: DemoUsage; }
+interface DemoStep { command: Record<string, unknown>; result: Record<string, unknown>; nodeId?: string; }
+
+interface DemoPrompt { text: string; intent: string; steps: readonly DemoStep[]; usage: DemoUsage; }
 
 const MAX_ENTRIES = 100;
 
@@ -31,45 +33,45 @@ const DEMO_PROMPTS: readonly DemoPrompt[] = [
     text: "把 Cocos 主角受击反馈做完整：扣血、击退、无敌帧和血条同步。",
     intent: "角色受击工作流",
     steps: [
-      "LLM 拆解任务中 · 受击状态、碰撞来源、动画反馈、血量同步",
-      "graph.locate scene/main.scene --scope Player,Enemy,HUD",
-      "graph.trace Player --include Collider,RigidBody,Animation",
-      "graph.trace Enemy --include damage-source,contact-event",
-      "script.scan PlayerController --methods onHit,takeDamage,update",
-      "script.scan HealthBar --bindings ProgressBar,Label",
-      "impact.scan --split scene,prefab,script,asset",
-      "write.plan HitState --with hp,invincible,knockback,flash",
-      "write.params resolve --target Player --props Collider,Sprite,Animation",
-      "editor.apply patch-script PlayerController --state hit-lock",
-      "editor.apply patch-script EnemyContact --emit damage-event",
-      "editor.apply bind-node HUD/HealthBar --sync hp-ratio",
-      "graph.sync --diff --highlight Player,HUD,Enemy",
-      "verify.run preview --case player-hit-feedback",
+      { command: {"type":"open","filePath":"scene/main.scene"}, result: {"ok":true,"type":"open","data":{"dbUrl":"assets/scene/main.scene","kind":"scene","name":"","ok":true,"rootNodeUuid":"7c3e7fab-7b1e-4865-ba84-3cf81b48b9fb"}} },
+      { command: {"type":"retrieve","target":"Player","query":"Collider,RigidBody,Animation,HitState"}, result: {"ok":true,"type":"retrieve","data":{"nodeId":"a1b2c3d4","label":"Player","kind":"node","children":3,"components":["Sprite","Animation","Collider","RigidBody"]}}, nodeId: "a1b2c3d4" },
+      { command: {"type":"add","name":"HitState","parent":"Player","nodeName":"HitState","uiKind":"Node"}, result: {"ok":true,"type":"add","data":{"nodeId":"e5f6a7b8","fileId":"e5f6a7b8","label":"HitState","parentNode":"Player"}}, nodeId: "e5f6a7b8" },
+      { command: {"type":"add-comp","component":"cc.Sprite","targetNode":"Player/HitState","target":"e5f6a7b8"}, result: {"ok":true,"type":"add-comp","data":{"compFileId":"comp-sprite-hitstate-001","componentType":"cc.Sprite","nodeId":"e5f6a7b8"}}, nodeId: "e5f6a7b8" },
+      { command: {"type":"add-comp","component":"cc.Animation","targetNode":"Player/HitState","target":"e5f6a7b8"}, result: {"ok":true,"type":"add-comp","data":{"compFileId":"comp-anim-hitstate-001","componentType":"cc.Animation","nodeId":"e5f6a7b8"}}, nodeId: "e5f6a7b8" },
+      { command: {"type":"set","targetNode":"Player/HitState","target":"e5f6a7b8","prop":"opacity","property":"opacity","value":"0.5"}, result: {"ok":true,"type":"set","data":{"nodeId":"e5f6a7b8","prop":"opacity","oldValue":1,"newValue":0.5}}, nodeId: "e5f6a7b8" },
+      { command: {"type":"retrieve","target":"Enemy","query":"damage-source,contact-event,Collider"}, result: {"ok":true,"type":"retrieve","data":{"nodeId":"c9d0e1f2","label":"Enemy","kind":"node","children":2,"components":["Sprite","Collider"]}}, nodeId: "c9d0e1f2" },
+      { command: {"type":"add-comp","component":"cc.Collider","targetNode":"Enemy","target":"c9d0e1f2"}, result: {"ok":true,"type":"add-comp","data":{"compFileId":"comp-collider-enemy-001","componentType":"cc.Collider","nodeId":"c9d0e1f2"}}, nodeId: "c9d0e1f2" },
+      { command: {"type":"rename","targetNode":"Enemy/damage-source","target":"damage-source","name":"contact-event","newName":"contact-event"}, result: {"ok":true,"type":"rename","data":{"nodeId":"c9d0e1f2","oldName":"damage-source","newName":"contact-event"}}, nodeId: "c9d0e1f2" },
+      { command: {"type":"save","path":"assets/scene/main.scene"}, result: {"ok":true,"type":"save","data":{"path":"assets/scene/main.scene","written":true,"size":48210}} },
+      { command: {"type":"retrieve","target":"HUD","query":"HealthBar,ProgressBar,Label"}, result: {"ok":true,"type":"retrieve","data":{"nodeId":"h3u4d5p6","label":"HUD","kind":"node","children":1,"components":["Canvas"]}}, nodeId: "h3u4d5p6" },
+      { command: {"type":"add","name":"HealthBar","parent":"HUD","nodeName":"HealthBar","uiKind":"Node"}, result: {"ok":true,"type":"add","data":{"nodeId":"hb7c8d9e0","fileId":"hb7c8d9e0","label":"HealthBar","parentNode":"HUD"}}, nodeId: "hb7c8d9e0" },
+      { command: {"type":"add-comp","component":"cc.ProgressBar","targetNode":"HUD/HealthBar","target":"hb7c8d9e0"}, result: {"ok":true,"type":"add-comp","data":{"compFileId":"comp-progressbar-hb-001","componentType":"cc.ProgressBar","nodeId":"hb7c8d9e0"}}, nodeId: "hb7c8d9e0" },
+      { command: {"type":"set","targetNode":"HUD/HealthBar","target":"hb7c8d9e0","prop":"color","property":"color","value":"#ff3333"}, result: {"ok":true,"type":"set","data":{"nodeId":"hb7c8d9e0","prop":"color","oldValue":"#ffffff","newValue":"#ff3333"}}, nodeId: "hb7c8d9e0" },
+      { command: {"type":"save","path":"assets/scene/main.scene"}, result: {"ok":true,"type":"save","data":{"path":"assets/scene/main.scene","written":true,"size":48732}} },
     ],
-    usage: { input: 34720, output: 1460, cacheHit: 32984, cacheMiss: 1736 },
+    usage: {"input":34720,"output":1460,"cacheHit":32984,"cacheMiss":1736},
   },
   {
     text: "给 Cocos 关卡结算加三星评分、金币奖励、重玩和下一关跳转流程。",
     intent: "关卡结算工作流",
     steps: [
-      "LLM 拆解任务中 · 结算条件、星级规则、奖励结算、场景跳转",
-      "graph.locate scene/level.scene --scope GameManager,Canvas,ResultPanel",
-      "graph.trace GameManager --include score,time,level-state",
-      "graph.trace ResultPanel --include Button,Label,Sprite",
-      "script.scan LevelManager --methods finishLevel,restart,nextLevel",
-      "script.scan RewardService --fields coin,star,bestScore",
-      "asset.scan ui/result --include star-icon,coin-icon,button-sprite",
-      "impact.scan --split scene,prefab,script,asset",
-      "write.plan ResultPanel --with StarGroup,CoinLabel,Retry,Next",
-      "write.params resolve --target Canvas/ResultPanel --props active,zIndex",
-      "editor.apply create-nodes --under Canvas/ResultPanel",
-      "editor.apply bind-components --Button,Label,Sprite",
-      "editor.apply patch-script LevelManager --settlement-flow",
-      "editor.apply patch-script RewardService --coin-star-rules",
-      "graph.sync --diff --highlight ResultPanel,LevelManager,RewardService",
-      "verify.run preview --case level-clear-settlement",
+      { command: {"type":"open","filePath":"scene/level.scene"}, result: {"ok":true,"type":"open","data":{"dbUrl":"assets/scene/level.scene","kind":"scene","name":"","ok":true,"rootNodeUuid":"9f3a2b1c-4d5e-6f7a-8b9c-0d1e2f3a4b5c"}} },
+      { command: {"type":"retrieve","target":"Canvas","query":"ResultPanel,GameManager,StarGroup"}, result: {"ok":true,"type":"retrieve","data":{"nodeId":"canvas-level-001","label":"Canvas","kind":"node","children":5,"components":["Canvas","Widget"]}}, nodeId: "canvas-level-001" },
+      { command: {"type":"retrieve","target":"GameManager","query":"score,time,level-state,finishLevel"}, result: {"ok":true,"type":"retrieve","data":{"nodeId":"gm-level-001","label":"GameManager","kind":"node","children":0,"components":["LevelManager"]}}, nodeId: "gm-level-001" },
+      { command: {"type":"add","name":"ResultPanel","parent":"Canvas","nodeName":"ResultPanel","uiKind":"Node"}, result: {"ok":true,"type":"add","data":{"nodeId":"rp-level-001","fileId":"rp-level-001","label":"ResultPanel","parentNode":"Canvas"}}, nodeId: "rp-level-001" },
+      { command: {"type":"set","targetNode":"Canvas/ResultPanel","target":"rp-level-001","prop":"active","property":"active","value":"false"}, result: {"ok":true,"type":"set","data":{"nodeId":"rp-level-001","prop":"active","oldValue":true,"newValue":false}}, nodeId: "rp-level-001" },
+      { command: {"type":"add","name":"StarGroup","parent":"Canvas/ResultPanel","nodeName":"StarGroup","uiKind":"Node"}, result: {"ok":true,"type":"add","data":{"nodeId":"sg-level-001","fileId":"sg-level-001","label":"StarGroup","parentNode":"ResultPanel"}}, nodeId: "sg-level-001" },
+      { command: {"type":"add-comp","component":"cc.Sprite","targetNode":"Canvas/ResultPanel/StarGroup","target":"sg-level-001"}, result: {"ok":true,"type":"add-comp","data":{"compFileId":"comp-sprite-sg-001","componentType":"cc.Sprite","nodeId":"sg-level-001"}}, nodeId: "sg-level-001" },
+      { command: {"type":"add","name":"CoinLabel","parent":"Canvas/ResultPanel","nodeName":"CoinLabel","uiKind":"Node"}, result: {"ok":true,"type":"add","data":{"nodeId":"cl-level-001","fileId":"cl-level-001","label":"CoinLabel","parentNode":"ResultPanel"}}, nodeId: "cl-level-001" },
+      { command: {"type":"add-comp","component":"cc.Label","targetNode":"Canvas/ResultPanel/CoinLabel","target":"cl-level-001"}, result: {"ok":true,"type":"add-comp","data":{"compFileId":"comp-label-cl-001","componentType":"cc.Label","nodeId":"cl-level-001"}}, nodeId: "cl-level-001" },
+      { command: {"type":"set","targetNode":"Canvas/ResultPanel/CoinLabel","target":"cl-level-001","prop":"string","property":"string","value":"金币: 0"}, result: {"ok":true,"type":"set","data":{"nodeId":"cl-level-001","prop":"string","oldValue":"Label","newValue":"金币: 0"}}, nodeId: "cl-level-001" },
+      { command: {"type":"add","name":"RetryButton","parent":"Canvas/ResultPanel","nodeName":"RetryButton","uiKind":"Node"}, result: {"ok":true,"type":"add","data":{"nodeId":"rb-level-001","fileId":"rb-level-001","label":"RetryButton","parentNode":"ResultPanel"}}, nodeId: "rb-level-001" },
+      { command: {"type":"add-comp","component":"cc.Button","targetNode":"Canvas/ResultPanel/RetryButton","target":"rb-level-001"}, result: {"ok":true,"type":"add-comp","data":{"compFileId":"comp-button-rb-001","componentType":"cc.Button","nodeId":"rb-level-001"}}, nodeId: "rb-level-001" },
+      { command: {"type":"add","name":"NextButton","parent":"Canvas/ResultPanel","nodeName":"NextButton","uiKind":"Node"}, result: {"ok":true,"type":"add","data":{"nodeId":"nb-level-001","fileId":"nb-level-001","label":"NextButton","parentNode":"ResultPanel"}}, nodeId: "nb-level-001" },
+      { command: {"type":"add-comp","component":"cc.Button","targetNode":"Canvas/ResultPanel/NextButton","target":"nb-level-001"}, result: {"ok":true,"type":"add-comp","data":{"compFileId":"comp-button-nb-001","componentType":"cc.Button","nodeId":"nb-level-001"}}, nodeId: "nb-level-001" },
+      { command: {"type":"save","path":"assets/scene/level.scene"}, result: {"ok":true,"type":"save","data":{"path":"assets/scene/level.scene","written":true,"size":52140}} },
     ],
-    usage: { input: 39600, output: 1680, cacheHit: 37620, cacheMiss: 1980 },
+    usage: {"input":39600,"output":1680,"cacheHit":37620,"cacheMiss":1980},
   },
 ] as const;
 
@@ -304,15 +306,24 @@ export default function DslStream() {
     const baseSeq = 9000 + index * 100;
     prompt.steps.forEach((step, stepIndex) => {
       demoTimers.current.push(window.setTimeout(() => {
+        const pseudoEv = {
+          command: step.command,
+          result: step.result,
+        } as ExecutionEvent;
+        const entry = extractText(pseudoEv);
+        const displayText = entry?.text ?? String(step.command.type ?? "?");
+        const detail = entry?.detail ?? stableJson({ command: step.command, result: step.result });
         setDemoCommands((prev) => [
           ...prev,
           {
             seq: baseSeq + stepIndex,
-            text: step,
+            text: displayText,
+            detail,
             interactive: false,
+            nodeId: step.nodeId,
           },
         ]);
-        setOperationDesc(step.replace(/^>\\s*/, ""));
+        setOperationDesc(displayText.replace(/^> /, ""));
         setLastUpdateTime(Date.now());
       }, 260 + stepIndex * 430));
     });
@@ -427,13 +438,13 @@ export default function DslStream() {
                   </div>
                 ) : (
                   commandRows.map((c) => {
-                    const expanded = c.interactive && expandedCommands.has(c.seq);
+                    const expanded = expandedCommands.has(c.seq) && !!c.detail;
                     return (
                     <div
                       key={c.seq}
-                      className={`dsl-panel__row${c.interactive ? " dsl-panel__row--expandable" : " dsl-panel__row--static"}${expanded ? " dsl-panel__row--expanded" : ""}`}
-                      onClick={c.interactive ? () => handleCmdClick(c) : undefined}
-                      title={c.interactive ? c.detail || c.text : undefined}
+                      className={`dsl-panel__row${(c.interactive || c.detail) ? " dsl-panel__row--expandable" : " dsl-panel__row--static"}${expanded ? " dsl-panel__row--expanded" : ""}`}
+                      onClick={(c.interactive || c.detail) ? () => handleCmdClick(c) : undefined}
+                      title={(c.interactive || c.detail) ? c.detail || c.text : undefined}
                     >
                       <span className="dsl-panel__row-text">{expanded && c.detail ? c.detail : c.text}</span>
                       {c.nodeId && (
